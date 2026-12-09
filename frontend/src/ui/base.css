@@ -1,0 +1,160 @@
+/* --- Base ------------------------------------------------------------------ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* When focus or an anchor scrolls the window, keep the target from hiding under the sticky header. */
+html {
+  scroll-padding-top: calc(var(--header-total) + var(--sp-2));
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-md);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 var(--sp-2);
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  /* Keep long Korean headings from leaving a single syllable on the next line. */
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--fs-2xl);
+}
+h2 {
+  font-size: var(--fs-xl);
+}
+h3 {
+  font-size: var(--fs-lg);
+}
+
+p {
+  margin: 0 0 var(--sp-3);
+  text-wrap: pretty;
+}
+
+/* Links are underlined even at rest (WCAG 1.4.1), never told apart by colour alone. Hover darkens them. */
+a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+a:hover {
+  color: var(--accent-text);
+  text-decoration-thickness: 2px;
+  text-decoration-color: currentColor;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* Everything clickable: no double-tap-to-zoom delay (300ms), and each control's own :active replaces the grey tap
+   flash. */
+button,
+a,
+summary,
+select,
+[role='slider'],
+[tabindex='0'] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/*
+  Two-layer focus ring: an inner 2px background-colour halo + an outer 2px accent. A single-colour ring vanished on the
+  board's dark squares (#0072b2 on #b58863 ≈ 1.6:1). The control's shape (border-radius) is left alone.
+*/
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--focus-halo);
+}
+/*
+  Pieces on the board (react-chessboard drag handles, reachable with Tab): the piece box (86px) is larger than the
+  square (79px), neighbouring squares paint over it, and edge squares are clipped by the board. So the ring is drawn
+  **inside the square**, not around the piece — an outer 2px accent + inner 2px background halo. It stays whole on
+  light, dark and corner squares.
+*/
+/* Browsers without :has() can't draw the square ring, so there the piece ring stays on (otherwise focus would vanish). */
+@supports selector(:has(*)) {
+  .board-frame [data-square] :focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+  .board-frame [data-square]:has(:focus-visible) {
+    box-shadow:
+      inset 0 0 0 2px var(--focus-ring),
+      inset 0 0 0 4px var(--focus-halo) !important;
+  }
+}
+
+/* Inside scrolling boxes (move list · strip · details) an outer ring is clipped at the box edge, so it is drawn
+   inside. */
+.panel-scroll :focus-visible,
+.line-strip :focus-visible {
+  outline-offset: -2px;
+  box-shadow: inset 0 0 0 4px var(--focus-halo);
+}
+
+code,
+.mono,
+.san {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Small secondary text. Margins stay with each use. */
+.text-sm {
+  font-size: var(--fs-sm);
+}
+.text-muted {
+  color: var(--text-muted);
+}
+.text-faint {
+  color: var(--text-faint);
+}
+
+/* Numbers are hard to read when their digits shift. */
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

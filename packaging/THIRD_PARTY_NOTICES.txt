@@ -1,0 +1,70 @@
+Chess Coach: third-party notices
+================================
+
+Chess Coach is licensed under the GNU General Public License v3.0 or later; the full text is in LICENSE
+next to this file. Source: https://github.com/Ds-Kang/chess-coach
+
+This folder also ships the third-party software and data below, each under its own licence.
+
+Chess engine (tools/stockfish/)
+  Stockfish                      GPL-3.0     licence text: tools/stockfish/Copying.txt
+                                             source: tools/stockfish/src/, https://github.com/official-stockfish/Stockfish
+
+Opening data (shared/openings/)
+  lichess chess-openings         CC0-1.0     see shared/openings/README.md
+                                             https://github.com/lichess-org/chess-openings
+
+Python runtime and packages (_internal/)
+  Python                         PSF-2.0     https://docs.python.org/3/license.html
+  python-chess                   GPL-3.0-or-later   https://github.com/niklasf/python-chess
+  PyInstaller bootloader         GPL-2.0-or-later with the PyInstaller bootloader exception
+                                             https://github.com/pyinstaller/pyinstaller
+  FastAPI                        MIT         https://github.com/fastapi/fastapi
+  Starlette                      BSD-3-Clause   https://github.com/encode/starlette
+  Uvicorn                        BSD-3-Clause   https://github.com/encode/uvicorn
+  Pydantic, pydantic-core        MIT         https://github.com/pydantic/pydantic
+  annotated-types                MIT         https://github.com/annotated-types/annotated-types
+  typing-inspection              MIT         https://github.com/pydantic/typing-inspection
+  annotated-doc                  MIT         https://github.com/fastapi/annotated-doc
+  HTTPX, HTTP Core               BSD-3-Clause   https://github.com/encode/httpx
+  h11                            MIT         https://github.com/python-hyper/h11
+  AnyIO                          MIT         https://github.com/agronholm/anyio
+  sniffio                        MIT OR Apache-2.0   https://github.com/python-trio/sniffio
+  idna                           BSD-3-Clause   https://github.com/kjd/idna
+  certifi                        MPL-2.0     https://github.com/certifi/python-certifi
+  typing_extensions              PSF-2.0     https://github.com/python/typing_extensions
+  httptools                      MIT         https://github.com/MagicStack/httptools
+  websockets                     BSD-3-Clause   https://github.com/python-websockets/websockets
+  watchfiles                     MIT         https://github.com/samuelcolvin/watchfiles
+  PyYAML                         MIT         https://github.com/yaml/pyyaml
+  Click                          BSD-3-Clause   https://github.com/pallets/click
+  setuptools                     MIT         https://github.com/pypa/setuptools
+  packaging                      Apache-2.0 OR BSD-2-Clause   https://github.com/pypa/packaging
+  pywebview (when bundled)       BSD-3-Clause   https://github.com/r0x0r/pywebview
+    with pythonnet, clr_loader   MIT         https://github.com/pythonnet/pythonnet
+    bottle                       MIT         https://github.com/bottlepy/bottle
+    proxy_tools                  MIT         https://github.com/jtushman/proxy_tools
+    cffi                         MIT-0       https://github.com/python-cffi/cffi
+    pycparser                    BSD-3-Clause   https://github.com/eliben/pycparser
+  Anthropic Python SDK (when bundled)   Apache-2.0   https://github.com/anthropics/anthropic-sdk-python
+    with httpx2, httpcore2       BSD-3-Clause   https://github.com/pydantic/httpx2
+    jiter                        MIT         https://github.com/pydantic/jiter
+    docstring-parser             MIT         https://github.com/rr-/docstring_parser
+    opentelemetry-api            Apache-2.0  https://github.com/open-telemetry/opentelemetry-python
+    truststore                   MIT         https://github.com/sethmlarson/truststore
+  OpenSSL                        Apache-2.0  https://www.openssl.org/source/license.html
+  SQLite                         public domain   https://www.sqlite.org/copyright.html
+  libffi, zlib, bzip2, xz, Expat   permissive; see https://docs.python.org/3/license.html
+  Microsoft Visual C++ and Universal C runtime DLLs   redistributable under Microsoft's licence terms
+
+Web interface (frontend/dist/)
+  React, React DOM, scheduler    MIT         https://github.com/facebook/react
+  React Router                   MIT         https://github.com/remix-run/react-router
+  TanStack Query                 MIT         https://github.com/TanStack/query
+  Zustand                        MIT         https://github.com/pmndrs/zustand
+  react-chessboard               MIT         https://github.com/Clariity/react-chessboard
+  dnd kit                        MIT         https://github.com/clauderic/dnd-kit
+  chess.js                       BSD-2-Clause   https://github.com/jhlywa/chess.js
+
+The licence texts of the Python runtime and packages are in _internal/licenses/, copied from each package's
+metadata; the full licence texts of the other packages above are in their source repositories.

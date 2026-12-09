@@ -1,0 +1,72 @@
+{
+ "provider": "ollama",
+ "positions": 12,
+ "rounds": 1,
+ "locale": "en",
+ "question": "Why was it bad?",
+ "temperature": 0.3,
+ "max_tokens": 700,
+ "budget": "chat",
+ "cap_min": 45.0,
+ "note": "8 GB GPU, Ollama 0.40.16, every layer on the GPU",
+ "position_mix": {
+  "blunder/quiet": 3,
+  "inaccuracy/quiet": 5,
+  "inaccuracy/tactical": 1,
+  "mistake/quiet": 2,
+  "mistake/tactical": 1
+ },
+ "configs": [
+  {
+   "name": "gemma4:e4b-it-qat think=on",
+   "model": "gemma4:e4b-it-qat",
+   "think": "on",
+   "num_ctx": null,
+   "calls": 12,
+   "errors": 0,
+   "empty_answers": 8,
+   "cold": {
+    "ttft_s": null,
+    "total_s": 12.2,
+    "load_s": 3.412,
+    "ok": true
+   },
+   "warm_ttft_s": {
+    "median": 8.41,
+    "p90": 8.55
+   },
+   "warm_total_s": {
+    "median": 8.8,
+    "p90": 8.84
+   },
+   "warm_prefill_s_median": 0.53,
+   "repeat_ttft_s": {
+    "median": null,
+    "p90": null
+   },
+   "repeat_total_s": {
+    "median": null,
+    "p90": null
+   },
+   "first_event_s_median": 2.63,
+   "thinking_chars_median": 2272.0,
+   "output_tokens_median": 700.0,
+   "input_tokens_median": 2635.0,
+   "tokens_per_s_median": 113.2,
+   "chars_median": 167.0,
+   "verify_pass_rate": 1.0,
+   "violations_per_answer": 0.0,
+   "issue_kinds": {},
+   "cut_rate": 1.0,
+   "vram_before_mib": 810,
+   "vram_peak_mib": 5206,
+   "placement": {
+    "size_mib": 2954,
+    "vram_mib": 2954,
+    "gpu_share": 1.0,
+    "context_length": 8192
+   },
+   "stopped_early": null
+  }
+ ]
+}

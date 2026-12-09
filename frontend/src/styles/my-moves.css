@@ -1,0 +1,86 @@
+/* --- Review info column: "my moves" ----------------------------------------- */
+
+/*
+  Two halves side by side, the good moves and the mistakes, each a small grid: badge · label · count. Rows share their
+  half's columns (subgrid), so labels and counts line up. Rows with no moves stay, greyed, so the panel never changes
+  shape between games. Too narrow for two halves, they stack.
+*/
+.my-moves {
+  display: grid;
+  gap: var(--sp-2);
+  container-type: inline-size;
+}
+
+.my-moves-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.my-moves-total {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.my-moves-halves {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--sp-1) var(--sp-4);
+}
+/* auto halves: each gets its widest row first and the rest is shared, so a long label wraps only when space runs out. */
+@container (min-width: 240px) {
+  .my-moves-halves {
+    grid-template-columns: auto auto;
+  }
+}
+
+.my-moves-list {
+  display: grid;
+  /* A fixed badge column (the widest badge, ??) keeps the labels of both halves in line when they stack. */
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  gap: var(--sp-1) 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.my-moves-row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  min-height: 24px;
+  font-size: var(--fs-sm);
+  line-height: 1.25;
+}
+
+.my-moves-glyph {
+  justify-self: start;
+}
+
+/* ok has no glyph of its own: a neutral badge with a dot. */
+.my-moves .badge-ok {
+  color: var(--text-muted);
+  border-width: 1px;
+}
+
+.my-moves-label {
+  min-width: 0;
+}
+
+.my-moves-count {
+  text-align: right;
+  font-weight: 600;
+}
+
+.my-moves-row.is-zero {
+  color: var(--text-muted);
+}
+.my-moves-row.is-zero .my-moves-count {
+  font-weight: 400;
+}

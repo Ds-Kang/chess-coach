@@ -1,0 +1,57 @@
+/* Global size tokens (colours live in theme.css). Meaning is never carried by colour alone.
+   No spinners: only none (≤ 250 ms), skeleton, or deterministic progress.
+   Breakpoints: <600 / 600-1023 / 1024-1439 / >=1440. */
+
+:root {
+  /* 4px grid */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+
+  /* Nearly square corners: surfaces 4px, everything else 2px; --radius-pill only for circles and dots. */
+  --radius-surface: 4px;
+  --radius-control: 2px;
+  --radius-row: 2px;
+  --radius-chip: 2px;
+  --radius-board: 2px;
+  --radius-pill: 999px;
+
+  /* Fonts come from the Google Fonts link in index.html; offline, the system fonts after them are used. */
+  --font-sans: 'Hanken Grotesk', 'IBM Plex Sans KR', system-ui, 'Segoe UI', 'Malgun Gothic', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Nothing below 13px except board coordinates. */
+  --fs-sm: 13px;
+  --fs-md: 15px;
+  --fs-lg: 17px;
+  --fs-xl: 21px;
+  --fs-2xl: 27px;
+
+  --header-h: 52px;
+  /* Notches and rounded corners (viewport-fit=cover); the sticky header height includes this. */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --header-total: calc(var(--header-h) + var(--safe-top));
+  --gutter: 16px;
+  --panel-w: 360px;
+  --info-w: 240px;
+  --board-max: 640px;
+
+  /* 32px with a mouse, 44px with a finger (see below). */
+  --hit: 32px;
+
+  /* Source: shared/ux_budget.json (UX_BUDGET in lib/format.ts). Below this nothing is shown. */
+  --no-indicator-ms: 250ms;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --hit: 44px;
+  }
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Phone browser address-bar colour; same as the header (--bg-raised). -->
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)" />
+    <title>Chess Coach</title>
+    <!-- Theme: set the real theme (light|dark) and the Appearance colours on <html> before the first paint, the same
+         way lib/theme.ts applyTheme does. localStorage 'chess-tutor-theme' holds auto/light/dark and
+         'chess-tutor-appearance' the resolved colours (lib/appearance.ts). The colour blocks live in ui/theme.css. -->
+    <script>
+      ;(function () {
+        var pref = 'system'
+        var look = { bg: 'white', board: 'grey', accent: 'orange' }
+        try {
+          var stored = localStorage.getItem('chess-tutor-theme')
+          if (stored === 'light' || stored === 'dark') pref = stored
+          var cached = JSON.parse(localStorage.getItem('chess-tutor-appearance') || 'null')
+          if (cached && cached.resolved) look = cached.resolved
+        } catch (e) {}
+        var darkBg = look.bg === 'slate' || look.bg === 'night'
+        var dark =
+          darkBg ||
+          pref === 'dark' ||
+          (pref === 'system' && !!window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        var root = document.documentElement
+        root.setAttribute('data-theme', dark ? 'dark' : 'light')
+        root.setAttribute('data-theme-pref', pref)
+        root.setAttribute('data-bg', dark && !darkBg ? 'night' : look.bg)
+        root.setAttribute('data-board', look.board)
+        root.setAttribute('data-accent', look.accent)
+      })()
+    </script>
+    <!-- Fonts: Latin text Hanken Grotesk, Hangul IBM Plex Sans KR, moves and scores JetBrains Mono. Offline, the system
+         fallbacks in ui/tokens.css --font-sans / --font-mono are used; display=swap never hides text while fonts load.
+         Loaded **after** the theme script without blocking paint (media="print", then switched to all), so a slow or
+         stalled font request never delays the theme or the first screen. Without scripts the noscript link is used. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      />
+    </noscript>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

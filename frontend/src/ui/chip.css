@@ -1,0 +1,192 @@
+/* --- Chips · badges ----------------------------------------------------------- */
+
+/* Text chip (label). Clickable chips are enlarged by button.chip below. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-height: 24px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-chip);
+  background: var(--bg-sunken);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/*
+  Clickable chips (filters · picture/list · before/after · faded arrows · phone tabs): 32px tall (44px with a finger),
+  13px. A pressed chip is **filled and gets a ✓** — border colour and a pale background alone separated it by colour
+  only.
+*/
+button.chip {
+  min-height: var(--hit);
+  min-width: var(--hit);
+  justify-content: center;
+  padding: 0 var(--sp-3);
+  border-color: var(--border-strong);
+  background: var(--bg-raised);
+  cursor: pointer;
+  transition:
+    background-color 140ms,
+    border-color 140ms,
+    color 140ms;
+}
+button.chip:hover:not(:disabled) {
+  border-color: var(--text-muted);
+  background: var(--bg-hover);
+  color: var(--text);
+}
+button.chip:active:not(:disabled) {
+  background: var(--bg-active);
+}
+button.chip[aria-pressed='true'] {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg-raised);
+  font-weight: 600;
+}
+button.chip[aria-pressed='true']::before {
+  content: '✓';
+  font-weight: 700;
+}
+button.chip[aria-pressed='true']:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--text) 85%, var(--bg-raised));
+  background: color-mix(in srgb, var(--text) 85%, var(--bg-raised));
+  color: var(--bg-raised);
+}
+button.chip[aria-pressed='true']:active:not(:disabled) {
+  background: color-mix(in srgb, var(--text) 72%, var(--bg-raised));
+}
+
+/* A two-way chip group (before/after · picture/list), held in a groove so it reads as one unit. */
+/*
+  Segmented control: inside the groove (pale grey cells) only the chosen cell rises in the background colour and turns
+  bold. The pressed cell also gets a ✓ — not told apart by background alone.
+*/
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg-sunken);
+}
+.segmented > button.chip {
+  border-radius: var(--radius-control);
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.segmented > button.chip:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--bg-hover);
+}
+.segmented > button.chip[aria-pressed='true'],
+.segmented > button.chip[aria-pressed='true']:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background: var(--bg-raised);
+  color: var(--text);
+  font-weight: 600;
+}
+.segmented > button.chip[aria-pressed='true']:active:not(:disabled) {
+  background: var(--bg-active);
+}
+.segmented > button.chip:focus-visible,
+.segmented > button.chip[aria-pressed='true']:focus-visible {
+  box-shadow: 0 0 0 2px var(--focus-halo);
+}
+.segmented > button.chip[aria-pressed='true']::before {
+  color: var(--accent-text);
+}
+
+/*
+  Judgement badge: colour + **a character** together; the character is never empty.
+  It is not shown before the final budget is reached — until then only .depth-chip.
+*/
+/* For players who can't read notation, ?? and ? are the first signal in the move list, so they mustn't be the
+   smallest text on screen — 13px bold, 24px. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 24px;
+  padding: 0 5px;
+  border-radius: var(--radius-chip);
+  border: 1.5px solid currentColor;
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+/* The badge background is a pale judgement tint over the (opaque) panel background. A translucent tint alone drops
+   the text to 4.45:1 over the current-move highlight (blue tint); an opaque base keeps the contrast the same wherever
+   the badge sits. */
+.badge-inaccuracy {
+  color: var(--badge-inaccuracy-fg);
+  background: linear-gradient(var(--badge-inaccuracy-bg), var(--badge-inaccuracy-bg)), var(--bg-raised);
+  border-style: dashed;
+}
+.badge-mistake {
+  color: var(--badge-mistake-fg);
+  background: linear-gradient(var(--badge-mistake-bg), var(--badge-mistake-bg)), var(--bg-raised);
+  border-style: solid;
+}
+.badge-blunder {
+  color: var(--badge-blunder-fg);
+  background: linear-gradient(var(--badge-blunder-bg), var(--badge-blunder-bg)), var(--bg-raised);
+  border-style: double;
+  border-width: 3px;
+}
+.badge-best {
+  color: var(--badge-best-fg);
+  background: linear-gradient(var(--badge-best-bg), var(--badge-best-bg)), var(--bg-raised);
+}
+/*
+  Opening book move: neutral, saying neither good nor bad. The word "Book" carries the meaning (a word, not a glyph,
+  so the body font instead of mono). A thin solid border — also distinct in shape from dashed (near a threshold) and
+  double (blunder).
+*/
+.badge-book {
+  color: var(--text-muted);
+  background: var(--bg-sunken);
+  border-style: solid;
+  border-width: 1px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+/*
+  Text chip giving the reason for an eval ("The opponent can draw by repetition here"). It is a sentence, so the normal
+  font, and it wraps on narrow screens (the mono, wide-tracked depth chip made Korean sentences look spaced out). Body
+  text colour — it explains the number next to it.
+*/
+.chip.chip-reason {
+  white-space: normal;
+  min-height: 0;
+  padding: 2px 10px;
+  border-color: var(--border);
+  color: var(--text);
+  line-height: 1.4;
+}
+
+/* Depth chip used before the final budget; shown instead of a judgement. */
+.depth-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: 1px var(--sp-2);
+  border-radius: var(--radius-row);
+  background: var(--bg-sunken);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}

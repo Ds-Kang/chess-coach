@@ -1,0 +1,26 @@
+/* Global stylesheet entry. Order matters: tokens → base → primitives and features. */
+@import '../ui/tokens.css';
+@import '../ui/theme.css';
+@import '../ui/base.css';
+@import './shell.css';
+@import './review-layout.css';
+@import './games.css';
+@import '../ui/panel.css';
+@import '../ui/chip.css';
+@import '../ui/indicators.css';
+@import '../ui/banner.css';
+@import './board.css';
+@import './position-strip.css';
+@import './movelist.css';
+@import './facts.css';
+@import './review-header.css';
+@import './my-moves.css';
+@import './legend.css';
+@import '../ui/table.css';
+@import '../ui/button.css';
+@import './import.css';
+@import './chat.css';
+@import './playstyle.css';
+@import './settings.css';
+/* Last: its coarse-pointer input sizes must follow every input definition. */
+@import '../ui/a11y.css';

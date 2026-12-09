@@ -1,0 +1,74 @@
+/* --- Panels --------------------------------------------------------------- */
+
+/*
+  Panels don't clip overflow: `overflow: hidden` clips the focus rings of edge controls (move thumbnails, header
+  chips, fact rows). Rounded corners come from the first/last child rounding their own corners. Content that may
+  overflow sideways (tables, mini-board rows) sits in its own scrolling box.
+*/
+.panel {
+  /* Keep content (eval graph SVG, etc.) from pushing a panel wider inside grid/flex cells. */
+  min-width: 0;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-surface);
+}
+.panel > :first-child {
+  border-top-left-radius: calc(var(--radius-surface) - 1px);
+  border-top-right-radius: calc(var(--radius-surface) - 1px);
+}
+.panel > :last-child {
+  border-bottom-left-radius: calc(var(--radius-surface) - 1px);
+  border-bottom-right-radius: calc(var(--radius-surface) - 1px);
+}
+
+/* Header: no grey band or bottom line. The title is bold body text; weight carries the hierarchy. */
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  min-height: 44px;
+  padding: var(--sp-3) var(--sp-4) var(--sp-1);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Panel titles are h2 (screen-reader heading navigation). */
+.panel-title {
+  margin: 0;
+  font-size: var(--fs-md);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+/* Short hint at the right of the header ("Click or drag to go to that move", "Answers only when you ask"). Normal font
+   and size so it doesn't fold into two lines in the narrowest move column (~260px, two-column tablet layout). */
+.panel-hint {
+  min-width: 0;
+  font-weight: 400;
+  text-align: right;
+  color: var(--text-muted);
+}
+
+.panel-body {
+  padding: var(--sp-3) var(--sp-4) var(--sp-4);
+}
+
+.panel-scroll {
+  max-height: 60vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Narrow screens scroll the page as one; a scroll box inside a panel would trap the finger. */
+@media (max-width: 599px) {
+  .panel-scroll {
+    max-height: none;
+    overflow: visible;
+    overscroll-behavior: auto;
+  }
+}

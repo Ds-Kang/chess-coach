@@ -1,0 +1,120 @@
+/* --- Move list (panels/MoveList.tsx) ---------------------------------------
+   Current move = left accent strip + pale background + bold (never colour alone). */
+
+/* Thumbnail buttons in the picture strip */
+.move-thumb {
+  display: block;
+  padding: 2px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    background-color 140ms,
+    border-color 140ms;
+}
+.move-thumb:hover {
+  background: var(--bg-hover);
+}
+.move-thumb:active {
+  background: var(--bg-active);
+}
+.move-thumb[aria-current='true'] {
+  border-color: var(--accent);
+  background: var(--accent-weak);
+}
+.move-thumb-badge {
+  display: block;
+  margin-top: 2px;
+  text-align: center;
+}
+
+/* Move buttons in the text list. 32px (44px with a finger). Gaps are tight so "♗ Bxc4+ ?!" fits on one line in the
+   narrowest move column (~260px); moves and badges never wrap (wrapping splits them into single characters like
+   "B/c/4"). */
+.move-table th {
+  width: 2.4em;
+  padding-left: 0;
+  padding-right: var(--sp-1);
+  color: var(--text-faint);
+}
+.move-table td {
+  padding: 2px 1px;
+}
+/* One-line summary under the current judged move: indented past the move number, a thin rule on
+   the left, muted text. */
+.move-table .move-note-row td {
+  padding: 0 1px var(--sp-1) 2.4em;
+}
+.move-note {
+  display: block;
+  padding: 2px var(--sp-2);
+  border-left: 1px solid var(--border-strong);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+/* The list box has 4px side gaps so move buttons reach the cell edge (focus rings are drawn inside). */
+.move-list-body {
+  padding: var(--sp-1);
+}
+.move-btn {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  width: 100%;
+  min-height: var(--hit);
+  padding: 0 var(--sp-1);
+  white-space: nowrap;
+  border: 0;
+  border-left: 3px solid transparent;
+  border-radius: var(--radius-row);
+  background: transparent;
+  color: var(--text);
+  font-size: var(--fs-sm);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms;
+}
+.move-btn:hover {
+  background: var(--bg-hover);
+}
+.move-btn:active {
+  background: var(--bg-active);
+}
+.move-btn[aria-current='true'] {
+  border-left-color: var(--accent);
+  background: var(--accent-weak);
+  font-weight: 700;
+}
+.move-btn-glyph {
+  font-size: 1.05em;
+  line-height: 1;
+}
+.move-btn > .badge {
+  flex: none;
+  margin-left: auto;
+  padding: 0 3px;
+}
+
+/* A visible one-line description (a `title` tooltip is out of reach for fingers and keyboards). */
+.caption-line {
+  margin: var(--sp-1) 0 0;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+.caption-line strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Eval bar shares (panels/EvalBar.tsx). Sizes use transform: scaleY — changing width/height triggers layout on
+   every move. */
+.evalbar-fill {
+  position: absolute;
+  inset: 0;
+  transition: transform 140ms linear;
+}
+.evalbar-fill[data-axis='y'] {
+  transform-origin: center bottom;
+}

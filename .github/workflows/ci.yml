@@ -1,0 +1,120 @@
+# Checks every pull request and every push to main. A PR is merged only when all three jobs (`backend`,
+# `backend (windows)`, `frontend`) pass (CONTRIBUTING.md, "Checks before merging").
+# Nothing here needs Stockfish, an LLM, the network beyond package registries, `data/`, `private/` or `.env`:
+# the backend suite runs on fakes (tests that need private files skip), and the frontend tests mock `fetch`.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A new push to a PR replaces its older run; every push to main keeps its own result.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  backend:
+    name: backend
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      # Some backend tests run the real TypeScript through Node (i18n, review UI and PGN parity) and skip
+      # without frontend/node_modules. Install them so those tests run here too.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install backend dependencies
+        run: python -m pip install -r backend/requirements.txt
+
+      - name: Install frontend dependencies (for the parity tests)
+        working-directory: frontend
+        run: npm ci
+
+      - name: Unit tests
+        working-directory: backend
+        run: python -m unittest discover -s tests -t .
+
+  # The same suite on Windows, the platform the release exe runs on (paths, file locking, engine process handling).
+  backend-windows:
+    name: backend (windows)
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install backend dependencies
+        run: python -m pip install -r backend/requirements.txt
+
+      - name: Install frontend dependencies (for the parity tests)
+        working-directory: frontend
+        run: npm ci
+
+      - name: Unit tests
+        working-directory: backend
+        run: python -m unittest discover -s tests -t .
+
+  frontend:
+    name: frontend
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - run: npm ci
+
+      - name: Type check
+        run: npx tsc -p tsconfig.app.json --noEmit
+
+      # Warnings are reported but do not fail the job; errors do.
+      - name: Lint
+        run: npx oxlint
+
+      - name: Tests
+        run: npm test
+
+      # The default build is English; the Korean pack must build too (docs/I18N.md).
+      - name: Build
+        run: npm run build && grep -q '<html lang="en">' dist/index.html
+
+      - name: Build (Korean)
+        run: VITE_LOCALE=ko npm run build && grep -q '<html lang="ko">' dist/index.html

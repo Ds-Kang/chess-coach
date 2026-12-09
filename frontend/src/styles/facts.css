@@ -1,0 +1,355 @@
+/*
+  Summary card, top right of the review screen. One card is the surface, with no panel box. The judgement colour
+  appears only in the 4px left strip and the glyph circle (`--k` = the viz_palette judgement colour, set by FactPanel).
+  Text uses the body colour so contrast never wavers. The strip is an inset shadow so it follows the rounded corners,
+  and the card doesn't clip overflow (focus rings at the edge).
+*/
+.fact-summary {
+  display: grid;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+.fact-card {
+  display: grid;
+  /* Long content must not stretch the card out of its column. */
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: var(--sp-3);
+  padding: 18px 18px 18px 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-surface);
+  background: var(--bg-raised);
+  box-shadow: inset 4px 0 0 var(--k, var(--border-strong));
+}
+
+.fact-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px var(--sp-3);
+}
+.fact-card-head.has-glyph {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+}
+/* Judgement glyph circle, 44px. My moves are filled with the judgement colour (text in whichever ink contrasts
+   more); the opponent's are hollow (the same language as the graph and move list). */
+.fact-card-glyph {
+  grid-row: span 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+/* "Book" is a word, not a glyph, so it is smaller and uses the body font inside the circle. */
+.fact-card-glyph.is-book {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  letter-spacing: -0.02em;
+}
+.fact-card-glyph.is-theirs {
+  border: 2.5px solid;
+  background: var(--bg-raised);
+  color: var(--text);
+}
+.fact-card-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px var(--sp-2);
+  min-width: 0;
+}
+.fact-card-label {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+.fact-card-title .san {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+/* Score line: "−2.1 → −4.5  dropped 2.4". All numbers are fixed-width so nothing shifts between moves. */
+.fact-card-score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--sp-2);
+  min-width: 0;
+  font-size: var(--fs-md);
+  color: var(--text-muted);
+}
+.fact-card-score-from,
+.fact-card-score-to {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+.fact-card-score-from {
+  color: var(--text-muted);
+}
+.fact-card-score-arrow {
+  color: var(--text-faint);
+}
+.fact-card-drop {
+  font-weight: 700;
+  color: var(--text);
+}
+.fact-card[data-label='blunder'] .fact-card-drop {
+  color: var(--ink-blunder);
+}
+.fact-card[data-label='mistake'] .fact-card-drop {
+  color: var(--ink-mistake);
+}
+.fact-card[data-label='inaccuracy'] .fact-card-drop {
+  color: var(--ink-inaccuracy);
+}
+.fact-card[data-label='best'] .fact-card-drop {
+  color: var(--badge-best-fg);
+}
+.fact-card[data-label='book'] .fact-card-drop {
+  color: var(--text-muted);
+}
+.fact-card-score-who {
+  margin-top: calc(-1 * var(--sp-2));
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+.fact-card > .error-banner {
+  margin: 0;
+}
+
+/* The one-sentence "why". Pointing at it shows the move and target squares on the board; the background extends
+   slightly so the pointed item is visible. */
+.fact-why {
+  margin: 0 calc(-1 * var(--sp-2));
+  padding: var(--sp-1) var(--sp-2);
+  font-size: var(--fs-md);
+  line-height: 1.65;
+  border-radius: var(--radius-row);
+}
+.fact-why-text[tabindex]:hover,
+.fact-why-text[tabindex]:focus-visible {
+  background: var(--accent-weak);
+  box-shadow: 0 0 0 var(--sp-1) var(--accent-weak);
+  border-radius: var(--radius-row);
+}
+
+/* Footnote numbers after the "why" sentence: small superscript buttons in the accent text colour. Each points at the
+   numbered row below; pointing at either lights both. */
+.fact-note-refs {
+  display: inline-flex;
+  gap: 2px;
+  margin-left: 2px;
+  vertical-align: super;
+}
+.fact-note-ref {
+  min-width: 1.5em;
+  padding: 1px 3px;
+  border: 0;
+  border-radius: var(--radius-chip);
+  background: transparent;
+  color: var(--accent-text);
+  font: inherit;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: help;
+}
+.fact-note-ref:hover,
+.fact-note-ref.is-active {
+  background: var(--accent-weak);
+}
+.fact-note-num {
+  flex: none;
+  min-width: 1.2em;
+  color: var(--accent-text);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: right;
+}
+.fact-motif.is-active {
+  background: var(--accent-weak);
+}
+
+/* Tactic row: glyph circle + short name ("Tactic: fork · opponent Nf6+"). The text carries the meaning; the glyph has
+   the same shape as the board arrow pill (border only, no colour; a missed tactic has a dashed border). Pointing at it
+   moves the board to the tactic — same hover background as the "why" sentence. */
+.fact-motifs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.fact-motif {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0 calc(-1 * var(--sp-2));
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: var(--radius-row);
+  font-size: var(--fs-sm);
+  min-width: 0;
+}
+.fact-motif[tabindex]:hover,
+.fact-motif[tabindex]:focus-visible {
+  background: var(--accent-weak);
+}
+.fact-motif-glyph {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.6em;
+  height: 1.6em;
+  border-radius: 999px;
+  border: 1.5px solid var(--text-muted);
+  font-size: 0.8em;
+  line-height: 1;
+  color: var(--text);
+}
+.fact-motif[data-kind='motif_missed'] .fact-motif-glyph {
+  border-style: dashed;
+}
+.fact-motif-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Weaknesses and key squares: a small heading + up to two rows. Rows look like tactic rows (glyph circle + text) and a
+   tag chip says "opponent weakness" / "my weakness" / "key square". Aligned to the top so the glyph stays on the first
+   line when the sentence wraps. Board marks appear only while pointing. */
+.fact-positional {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.fact-positional-title {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.fact-positional-row {
+  align-items: flex-start;
+  line-height: 1.55;
+}
+.fact-positional-row .fact-motif-glyph {
+  margin-top: 0.1em;
+}
+/* Short tags stay on one line; long ones (keys locale, longer labels in other languages) wrap inside the box so they
+   aren't pushed sideways on a 390px-wide phone. */
+.fact-positional-tag {
+  max-width: 100%;
+  margin-right: var(--sp-1);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Best move, "Best Bh5 ▸": text at the end of the title line, wrapping under it as a whole on narrow cards. With a
+   line it is a button that opens the best line under the card's notes. */
+.fact-best {
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: var(--fs-sm);
+}
+button.fact-best {
+  padding: 0 var(--sp-1);
+  border: 0;
+  border-radius: var(--radius-row);
+  background: none;
+  font: inherit;
+  font-size: var(--fs-sm);
+  color: inherit;
+  cursor: pointer;
+}
+button.fact-best:hover,
+button.fact-best[aria-expanded='true'] {
+  background: var(--accent-weak);
+}
+button.fact-best:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.fact-best-caret {
+  margin-left: 2px;
+  color: var(--text-muted);
+}
+.fact-best-label {
+  font-weight: 600;
+  color: var(--accent-text);
+}
+.fact-card-title .fact-best .san {
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* "Details" fact rows. Pointing (mouse or focus) shows that square and move on the board and lights up the row. */
+.fact-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.fact-row {
+  display: flex;
+  gap: var(--sp-2);
+  align-items: baseline;
+  padding: var(--sp-2) var(--sp-1);
+  border-bottom: 1px solid var(--border);
+  border-radius: var(--radius-row);
+  transition: background-color 140ms;
+}
+.fact-row > .chip {
+  flex: 0 0 auto;
+}
+.fact-row[tabindex]:hover,
+.fact-row[tabindex]:focus-visible {
+  background: var(--accent-weak);
+}
+
+.fact-card .board-side {
+  margin-top: 0;
+}
+
+/* The fact panel has no header row, so its body opens with the same inset as its sides. */
+.fact-panel > .panel-body {
+  padding-top: var(--sp-4);
+}
+
+/* The remaining fact rows are collapsed. Only the expanded list scrolls inside the panel (wide screens). */
+.fact-details {
+  border-top: 1px solid var(--border);
+}
+.fact-details > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 40px;
+  padding: var(--sp-2) var(--sp-3);
+  cursor: pointer;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.fact-details > summary:hover {
+  background: var(--bg-hover);
+}
+/* It is the panel's last row, so when collapsed it follows the panel's corners (the panel doesn't clip overflow). */
+.fact-details:not([open]) > summary {
+  border-radius: inherit;
+}
+.fact-details-body {
+  padding: 0 var(--sp-3) var(--sp-3);
+}

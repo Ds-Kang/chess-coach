@@ -1,0 +1,115 @@
+{
+ "args": {
+  "extra": [],
+  "threads": [
+   1,
+   8
+  ],
+  "repeat": 5,
+  "depth": 13,
+  "hash": 256,
+  "timeout": 600.0,
+  "check_releases": true,
+  "out": "docs/bench/h14_engine_build.json"
+ },
+ "results": {
+  "cpu": {
+   "machine": "AMD64"
+  },
+  "builds": [
+   {
+    "path": "tools/stockfish/stockfish/stockfish-windows-x86-64-universal.exe",
+    "name": "stockfish-windows-x86-64-universal.exe",
+    "compiler": {
+     "id_name": "Stockfish 19",
+     "Compiled by": "g++ (GNUC) 15.2.0 on MinGW64",
+     "Compilation architecture": "x86-64-bmi2",
+     "Compilation settings": "64bit BMI2 AVX2 SSE41 SSSE3 SSE2 POPCNT",
+     "Compiler __VERSION__ macro": "15.2.0"
+    },
+    "bench": [
+     {
+      "threads": 1,
+      "hash": 256,
+      "depth": 13,
+      "runs": [
+       {
+        "seconds": 2.309,
+        "nodes": 2902752,
+        "nps": 1457204
+       },
+       {
+        "seconds": 2.318,
+        "nodes": 2902752,
+        "nps": 1452102
+       },
+       {
+        "seconds": 2.319,
+        "nodes": 2902752,
+        "nps": 1448479
+       },
+       {
+        "seconds": 2.348,
+        "nodes": 2902752,
+        "nps": 1433457
+       },
+       {
+        "seconds": 2.303,
+        "nodes": 2902752,
+        "nps": 1463818
+       }
+      ],
+      "nps_median": 1452102,
+      "nps_max": 1463818,
+      "nodes": 2902752
+     },
+     {
+      "threads": 8,
+      "hash": 256,
+      "depth": 13,
+      "runs": [
+       {
+        "seconds": 1.799,
+        "nodes": 15197007,
+        "nps": 10553477
+       },
+       {
+        "seconds": 3.095,
+        "nodes": 26475467,
+        "nps": 9690873
+       },
+       {
+        "seconds": 1.961,
+        "nodes": 16026829,
+        "nps": 9954552
+       },
+       {
+        "seconds": 3.216,
+        "nodes": 27510866,
+        "nps": 9609104
+       },
+       {
+        "seconds": 2.404,
+        "nodes": 20280925,
+        "nps": 9980770
+       }
+      ],
+      "nps_median": 9954552,
+      "nps_max": 10553477,
+      "nodes": 15197007
+     }
+    ]
+   }
+  ],
+  "releases": {
+   "tag": "sf_19",
+   "windows_assets": [
+    "stockfish-windows-arm64-universal.zip",
+    "stockfish-windows-x86-64-universal.zip"
+   ],
+   "x86_64_variants": [
+    "universal"
+   ]
+  }
+ }
+}

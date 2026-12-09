@@ -1,0 +1,51 @@
+/* --- Errors --------------------------------------------------------------- */
+
+.error-page {
+  max-width: 560px;
+  margin: var(--sp-7) auto;
+  text-align: center;
+}
+
+.error-detail {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.error-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+  border: 1px solid var(--sem-bad);
+  border-left-width: 4px;
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--sem-bad) 8%, var(--bg-raised));
+  color: var(--text);
+  font-size: var(--fs-sm);
+}
+
+/* Buttons inside a banner ("Send again") never wrap; at 1440 one folded into three lines. */
+.error-banner > .btn {
+  flex: 0 0 auto;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+/* Empty state: one image + one sentence + (if any) a next-action button. */
+.empty-state {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-6) var(--sp-4);
+  text-align: center;
+  color: var(--text-muted);
+}
+.empty-state > p {
+  margin: 0;
+  max-width: 36ch;
+}
+.empty-icon {
+  font-size: 28px;
+  line-height: 1;
+  color: var(--text-faint);
+}

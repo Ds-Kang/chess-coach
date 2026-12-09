@@ -1,0 +1,73 @@
+{
+ "provider": "anthropic",
+ "positions": 12,
+ "rounds": 2,
+ "locale": "en",
+ "question": "Why was it bad?",
+ "temperature": null,
+ "max_tokens": 700,
+ "budget": "chat",
+ "cap_min": 45.0,
+ "note": "Claude API (anthropic SDK 2.12.0)",
+ "position_mix": {
+  "blunder/quiet": 3,
+  "inaccuracy/quiet": 5,
+  "inaccuracy/tactical": 1,
+  "mistake/quiet": 2,
+  "mistake/tactical": 1
+ },
+ "configs": [
+  {
+   "name": "claude-haiku-5-5 think=off",
+   "model": "claude-haiku-5-5",
+   "think": "off",
+   "num_ctx": null,
+   "calls": 24,
+   "errors": 0,
+   "empty_answers": 0,
+   "cold": {
+    "ttft_s": 0.797,
+    "total_s": 2.344,
+    "load_s": null,
+    "ok": true
+   },
+   "warm_ttft_s": {
+    "median": 0.62,
+    "p90": 0.66
+   },
+   "warm_total_s": {
+    "median": 2.14,
+    "p90": 2.46
+   },
+   "warm_prefill_s_median": null,
+   "repeat_ttft_s": {
+    "median": 0.63,
+    "p90": 0.67
+   },
+   "repeat_total_s": {
+    "median": 2.12,
+    "p90": 2.38
+   },
+   "first_event_s_median": 0.62,
+   "thinking_chars_median": 0.0,
+   "output_tokens_median": 289.5,
+   "input_tokens_median": 3671.0,
+   "thinking_tokens_median": 0.0,
+   "usd_per_answer_median": 0.000511,
+   "usd_total": 0.012241,
+   "tokens_per_s_median": 187.4,
+   "chars_median": 813.0,
+   "verify_pass_rate": 0.667,
+   "violations_per_answer": 0.5,
+   "issue_kinds": {
+    "piece_mismatch": 7,
+    "unsupported_tactic": 5
+   },
+   "cut_rate": 0.0,
+   "vram_before_mib": 1052,
+   "vram_peak_mib": 1064,
+   "placement": null,
+   "stopped_early": null
+  }
+ ]
+}

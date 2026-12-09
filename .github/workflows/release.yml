@@ -1,0 +1,139 @@
+# Builds the Windows release zip (CONTRIBUTING.md, "Releasing"). A pushed tag `vX.Y.Z` builds it and creates a draft
+# GitHub Release, which is published by hand. `workflow_dispatch` and pull requests that touch the packaging build the
+# same zip as a dry run and keep it as a workflow artifact only; they never create a release.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+  pull_request:
+    # What the build reads or places next to the exe, and the code that resolves paths when frozen.
+    paths:
+      - .github/workflows/release.yml
+      - packaging/**
+      - backend/requirements.txt
+      - backend/chess_tutor/__init__.py
+      - backend/chess_tutor/desktop.py
+      - backend/chess_tutor/config.py
+      - backend/chess_tutor/settings.py
+      - backend/chess_tutor/locales/**
+      - shared/openings/**
+      - frontend/package-lock.json
+      - LICENSE
+      - CHANGELOG.md
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: windows build
+    runs-on: windows-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      name: ${{ steps.version.outputs.name }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: |
+            backend/requirements.txt
+            packaging/requirements.txt
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      # A release tag must be `v` + chess_tutor.__version__; a dry run only checks that the version is X.Y.Z.
+      - name: Version
+        id: version
+        env:
+          TAG: ${{ github.event_name == 'push' && github.ref_type == 'tag' && github.ref_name || '' }}
+        run: |
+          version=$(python packaging/release.py version --tag "$TAG")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "name=chess-tutor-$version-windows-x64" >> "$GITHUB_OUTPUT"
+
+      # The backend runtime plus what the exe bundles: pywebview (the app window) and the Claude API SDK.
+      - name: Install Python packages
+        run: python -m pip install -r packaging/requirements.txt
+
+      - name: Install frontend packages
+        working-directory: frontend
+        run: npm ci
+
+      # The default pack, English (VITE_LOCALE unset).
+      - name: Build the frontend
+        working-directory: frontend
+        run: npm run build && grep -q '<html lang="en">' dist/index.html
+
+      # The official binary of the release pinned in packaging/stockfish.json, with its src/ and licence; the source
+      # archive of the same tag becomes a release asset (GPL-3.0 section 6).
+      - name: Fetch Stockfish
+        run: python packaging/fetch_stockfish.py --source-dir release-assets
+
+      - name: Build the exe
+        run: python packaging/build_exe.py --locale en
+
+      - name: Leak check
+        run: python packaging/leak_check.py dist/chess-tutor
+
+      - name: The exe reports the version
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: test "$(dist/chess-tutor/chess-tutor.exe --version | tr -d '\r')" = "chess-tutor $VERSION"
+
+      - name: Release notes
+        run: python packaging/release.py notes --out release-notes.md
+
+      - name: Zip and checksums
+        run: python packaging/release.py zip --out release-assets
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.version.outputs.name }}
+          path: |
+            release-assets/
+            release-notes.md
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    name: draft release
+    needs: build
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ needs.build.outputs.name }}
+
+      # Always a draft: the owner checks the assets and publishes it by hand.
+      - name: Create the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: >-
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft --verify-tag
+          --title "Chess Coach $VERSION" --notes-file release-notes.md release-assets/*

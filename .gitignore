@@ -1,0 +1,29 @@
+# Imported game data — personal, never commit
+data/
+
+# Personal material (bench inputs with FENs/URLs from your own games, test candidates, notes)
+/private/
+
+# Engine binaries
+tools/
+
+# Test-set candidates come from your own games and live in private/eval/; the old location stays blocked.
+docs/eval/testset*
+
+# Bench by-products (logs, pre-promotion backups, intermediate saves)
+docs/bench/*.log
+docs/bench/*.prev.json
+docs/bench/*.partial.json
+
+# Local path settings
+.env
+.env.*
+!.env.example
+
+__pycache__/
+*.pyc
+
+# PyInstaller output (packaging/build_exe.py)
+/build/
+/dist/
+/webview/

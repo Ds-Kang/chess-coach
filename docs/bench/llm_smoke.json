@@ -1,0 +1,12 @@
+{
+ "provider": "claude_code:haiku",
+ "system": "너는 체스 기본기 코치다. 엔진이 검증한 사실만 쓰고, 한국어로 한 문장으로만 답한다.",
+ "user": "중앙 폰 두 개를 나란히 세우는 게 왜 좋은지 한 문장으로 말해줘.",
+ "status": "ok",
+ "ttft_seconds": 7.491,
+ "total_seconds": 9.017,
+ "chunks": 29,
+ "partial_streaming": true,
+ "chars": 95,
+ "answer": "중앙 폰 두 개(d4, e4 또는 d5, e5)를 나란히 세우면 보드의 가장 중요한 칸들을 지배하여 자신의 기물 개발을 수월하게 하고 상대방의 활동을 제한할 수 있습니다."
+}

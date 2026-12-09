@@ -1,0 +1,196 @@
+/* --- Review screen by breakpoint ------------------------------------------ */
+
+/*
+  Area names in .review-layout
+    board     board + one navigation row (moves, mistakes, settings gear) + notes for the spot (.review-stage)
+    facts     summary card + facts
+    info      my moves
+    moves     eval graph (with the analysis progress line), then move list · variation
+    chat      coach
+  The game header (.review-header, a title line + one meta line) and the re-judge offer under it sit before
+  .review-layout, so at every width they are one full-width row above all the areas; on phones they are above the
+  pinned board.
+  Side columns: .review-col-left holds facts + chat and .review-col-right holds info + moves. Below three columns
+  both are `display: contents`, so their children take the areas above; with three columns they are the outer columns.
+  They stay mounted at every width so the moves and the coach never remount when a breakpoint is crossed.
+  Phones (<600) are drawn separately by ReviewPage (fixed board + summary card + tabs). This covers 600 and up.
+    600-1023   board row → summary/facts row → info row → moves | coach
+    1024-1199  board | summary/facts, info → moves | coach
+    >=1200     facts, coach | board | info, moves (three columns)
+  Below three columns the summary card stays next to or right under the board: it describes the move on the board.
+*/
+.review-layout {
+  display: grid;
+  gap: var(--sp-5);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'board'
+    'facts'
+    'info'
+    'moves'
+    'chat';
+  align-items: start;
+}
+
+.review-col {
+  display: contents;
+}
+.review-board {
+  grid-area: board;
+  min-width: 0;
+}
+.review-facts {
+  grid-area: facts;
+  min-width: 0;
+  display: grid;
+  gap: var(--sp-4);
+}
+.review-info {
+  grid-area: info;
+  min-width: 0;
+}
+.review-moves {
+  grid-area: moves;
+  min-width: 0;
+}
+.review-chat {
+  grid-area: chat;
+  min-width: 0;
+}
+/* Vertically stacked panel group (eval graph · move list · variation). */
+.review-stack {
+  display: grid;
+  gap: var(--sp-4);
+  min-width: 0;
+}
+
+/*
+  Board column: the board and the rows below it are **board-wide**. The width cap is the board (--board-max) + the eval
+  bar column (about 56px). On wide screens the board size follows the viewport height, so even on a 768px-tall screen
+  the rows below the board are on the first screen.
+*/
+.review-stage {
+  display: grid;
+  gap: var(--sp-3);
+  width: 100%;
+  max-width: calc(var(--board-max) + 56px);
+  margin-inline: auto;
+  min-width: 0;
+}
+
+/* 600-1023: the board stays large; summary/facts below, then moves and coach side by side */
+@media (min-width: 600px) {
+  :root {
+    --gutter: 20px;
+  }
+  .review-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'board board'
+      'facts facts'
+      'info info'
+      'moves chat';
+  }
+}
+
+/* 1024-1199: board | summary/facts in one row, then moves | coach */
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 24px;
+    /* Header (52) + review header (two lines and its margin, ~64) + the navigation row under the board (~40) + gaps.
+       The row is thin with a mouse (32px --hit + 8 gap) to fit this budget: on a 768px-tall screen the board is 588px
+       and the row ends inside 768. */
+    --board-max: clamp(360px, calc(100vh - 180px), 720px);
+  }
+  .review-layout {
+    grid-template-columns: minmax(0, 1fr) var(--panel-w);
+    grid-template-areas:
+      'board facts'
+      'board info'
+      'moves chat';
+  }
+}
+
+/* >=1200: facts, coach | board | info, moves. Each side column stacks its own panels, so a long summary card never
+   pushes the move list down. The left column (summary card + coach) is wider than the right one (my moves, graph,
+   move list); together they are as wide as before, so the board keeps its size. */
+@media (min-width: 1200px) {
+  :root {
+    --info-w: 280px;
+    --panel-w: 320px;
+  }
+  .review-layout {
+    grid-template-columns: var(--panel-w) minmax(0, 1fr) var(--info-w);
+    grid-template-areas: 'left board right';
+  }
+  .review-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-5);
+    min-width: 0;
+  }
+  .review-col-left {
+    grid-area: left;
+  }
+  .review-col-right {
+    grid-area: right;
+  }
+  /* Keep the move list a little shorter so the panels below it stay within reach. */
+  .review-moves .panel-scroll {
+    max-height: 46vh;
+  }
+}
+
+/* >=1440: slightly wider columns */
+@media (min-width: 1440px) {
+  :root {
+    --gutter: 32px;
+    --info-w: 300px;
+    --panel-w: 360px;
+  }
+}
+
+/* Info block ("my moves"). Below three columns it stands among panels, so it gets the same surface. */
+.review-info-stack {
+  display: grid;
+  gap: var(--sp-5);
+}
+@media (max-width: 1199px) {
+  .review-info-stack {
+    padding: var(--sp-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-surface);
+    background: var(--bg-raised);
+  }
+  .review-info-stack:empty {
+    display: none;
+  }
+}
+
+/* Phone review (<600, ReviewPage's narrow layout): fixed board → rows below the board → summary card → one tab row →
+   the chosen panel. */
+.review-sticky-board {
+  position: sticky;
+  top: var(--header-total);
+  z-index: 10;
+  padding-bottom: var(--sp-2);
+  background: var(--bg);
+}
+.review-narrow-summary {
+  margin-top: var(--sp-4);
+}
+.review-tabbar {
+  display: flex;
+  width: 100%;
+  margin: var(--sp-4) 0 var(--sp-3);
+}
+.review-tabbar > button.chip {
+  flex: 1 1 0;
+}
+.review-narrow-panels > div {
+  display: grid;
+  gap: var(--sp-4);
+}
+.review-narrow-panels > div[hidden] {
+  display: none;
+}

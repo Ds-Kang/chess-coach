@@ -1,0 +1,30 @@
+{
+ "case": "partial_without_engine",
+ "source": "variant of mistake_plain",
+ "covers": "A sheet without an engine section (\"the engine has not looked yet\")",
+ "sheet": {
+  "schema": "factsheet/v1.5",
+  "context": {"game_id":"golden","ply":null,"my_color":"white","side_to_move":"white","fen":"8/5k2/8/8/8/2K5/1P6/8 w - - 0 1","pos_key":"8/5k2/8/8/8/2K5/1P6/8 w - - 0","phase":"endgame","opening":{"eco":null,"name":null,"wikibooks_key":null},"structure_types":null,"clock":{"my_remaining_s":null,"spent_on_move_s":null,"time_class":null},"url":null,"viewer_color":"white","mover_is_viewer":true,"viewer_known":true},
+  "principles": null,
+  "notes": null,
+  "counterfactual": null,
+  "coverage": {"schema":"factsheet/v1.5","not_computed":["context.opening.wikibooks_key","context.structure_types","counterfactual","depth_width.detected_at_depth","features.after_best_line.advanced","features.after_played_line.advanced","notes","principles","tactics.forks_available"],"engine_id":"golden-fake/1","budget_key":"n800000/t10/mpv3","exact":true,"generated_at":0}
+ },
+ "out": {
+  "fact_lines": [],
+  "answer": "이 포지션은 아직 엔진이 보지 않았어요.",
+  "template": {"text":"이 포지션은 아직 엔진이 보지 않았어요.","source":"render_ko","schema":"factsheet/v1.5"},
+  "coach_facts": {
+   "context": {"ply":null,"side_to_move":"white","phase":"endgame","opening":{"eco":null,"name":null,"wikibooks_key":null},"structure_types":null,"clock":{"spent_on_move_s":null,"time_class":null,"mover_remaining_s":null},"viewer_color":"white","mover_is_viewer":true,"viewer_known":true,"mover_color":"white"},
+   "engine": {"depth":null,"multipv":[],"recommended":null,"no_recommendation":"no_lines","played":null,"judgement":null},
+   "threats": {"before_move":null,"after_best":null,"after_played":null,"what_best_prevents":null,"still_there_after_played":null},
+   "features": {"now":{"king_safety":{}},"delta":[]},
+   "tactics": {"hanging":[],"refutation":null,"missed":null,"pins":[],"mate_threats":[]},
+   "positional": {"basis":null,"decided":false,"items":[],"none":true},
+   "engine_plan": null,
+   "depth_width": null,
+   "counterfactual": null,
+   "not_computed": ["context.opening.wikibooks_key","context.structure_types","counterfactual","depth_width.detected_at_depth","features.after_best_line.advanced","features.after_played_line.advanced","notes","principles","tactics.forks_available"]
+  }
+ }
+}

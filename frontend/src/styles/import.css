@@ -1,0 +1,300 @@
+/* --- Import by username (panels/ImportAccounts.tsx) ----------------------- */
+
+/* Username card. Every row wraps (flex-wrap) and never overflows sideways. When the card is wide enough the input
+   row becomes one line (@container below). */
+.import-card {
+  position: relative;
+  container-type: inline-size;
+}
+/* On a wide card the "Manage usernames" disclosure summary moves to the right end of the card header (its content
+   flows below). */
+@container (min-width: 520px) {
+  .import-manage > summary {
+    position: absolute;
+    top: var(--sp-2);
+    right: var(--sp-4);
+  }
+  .import-body > .import-manage {
+    margin-top: 0;
+  }
+  .import-manage[open] > .import-manage-body {
+    padding-top: var(--sp-3);
+  }
+}
+/* Summary row when usernames are saved: each username's fetched period · one hint line | [Import]. */
+.import-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-4);
+}
+.import-summary-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.import-summary-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+  font-size: var(--fs-sm);
+}
+.import-summary .import-muted {
+  margin: 0;
+}
+/* Auto-check status line. Quiet text, no colour or icon to draw the eye. It is never removed when empty (an
+   aria-live region must exist before its text appears to be read). */
+.import-sync-status {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+.import-summary > .btn {
+  min-height: max(40px, var(--hit));
+}
+/* "Manage usernames": inputs · saved usernames · re-fetch from scratch · remove from list. Collapsed. */
+.import-manage > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-height: var(--hit);
+  cursor: pointer;
+  list-style: none;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.import-manage > summary::-webkit-details-marker {
+  display: none;
+}
+.import-manage > summary::before {
+  content: '▸';
+  color: var(--text-faint);
+}
+.import-manage[open] > summary::before {
+  content: '▾';
+}
+.import-manage > summary:hover {
+  color: var(--text);
+}
+.import-manage-body {
+  display: grid;
+  gap: var(--sp-3);
+  padding-top: var(--sp-2);
+}
+.import-body > * + * {
+  margin-top: var(--sp-3);
+}
+
+.import-muted {
+  margin-bottom: 0;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.import-form {
+  display: grid;
+  gap: var(--sp-2) var(--sp-3);
+}
+/* Wide card: [Lichess username][Chess.com username][Import] on one line. Error text takes the full row. */
+@container (min-width: 520px) {
+  .import-form {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    align-items: start;
+  }
+  .import-form > .import-field-error {
+    grid-column: 1 / -1;
+  }
+  /* Align the button with the input row (pushed down by one label line). The form in summary-row mode has no button
+   cell. */
+  .import-form > .import-submit {
+    padding-top: calc(var(--fs-sm) * 1.6 + 2px);
+  }
+  .import-form .btn-primary {
+    min-height: max(40px, var(--hit));
+  }
+  /* One saved username row: [name · last time · game count] / [fetched period] | buttons. */
+  .import-account {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: var(--sp-3);
+    align-items: center;
+  }
+  .import-account > * {
+    grid-column: 1 / 3;
+  }
+  .import-account > .import-account-name {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .import-account > .import-account-meta {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .import-account > .import-actions:not([role='group']) {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    justify-content: flex-end;
+  }
+  /* While confirming ("Fetch everything again?") it takes the full row. */
+  .import-account > .import-actions[role='group'] {
+    grid-column: 1 / -1;
+  }
+}
+
+.import-field {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.import-field label {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.import-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  font: inherit;
+  font-size: var(--fs-md);
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-raised);
+  color: var(--text);
+}
+
+.import-input[aria-invalid='true'] {
+  border-color: var(--sem-bad);
+  box-shadow: inset 0 0 0 1px var(--sem-bad);
+}
+
+/* Not editable while running (readOnly); it still takes focus. */
+.import-input:read-only {
+  background: var(--bg-sunken);
+  color: var(--text-muted);
+}
+
+.import-field-error {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--badge-blunder-fg);
+}
+
+.import-run {
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  min-width: 0;
+}
+
+.import-run > * + * {
+  margin-top: var(--sp-2);
+}
+
+.import-run > .progress-label {
+  margin-top: var(--sp-1);
+}
+
+.import-run-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-1) var(--sp-2);
+  font-size: var(--fs-sm);
+}
+
+.import-run-text {
+  margin-bottom: 0;
+  font-size: var(--fs-sm);
+}
+
+.import-username {
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+.import-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-2);
+}
+
+.import-subhead {
+  margin: 0 0 var(--sp-1);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.import-accounts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.import-account {
+  display: grid;
+  gap: var(--sp-1);
+  padding: var(--sp-2) 0;
+  border-top: 1px solid var(--border);
+  min-width: 0;
+}
+
+.import-account-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-2);
+  font-size: var(--fs-sm);
+  min-width: 0;
+}
+
+.import-account-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--sp-3);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+/* Already fetched period. It tells you an import only fetches what comes after, so it uses the body colour. */
+.import-account-range {
+  margin: 0;
+  font-size: var(--fs-sm);
+}
+
+/* The confirmation text takes a full line and the buttons go below it. */
+.import-confirm-text {
+  flex-basis: 100%;
+  font-size: var(--fs-sm);
+}
+
+/* Multi-line inputs (ask the coach · paste PGN); shared so the 16px finger rule applies. */
+.text-field {
+  min-width: 0;
+  min-height: 40px;
+  font: inherit;
+  padding: var(--sp-2);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-raised);
+  color: var(--text);
+  resize: vertical;
+}
+.text-field::placeholder,
+.list-input::placeholder,
+.import-input::placeholder {
+  color: var(--text-faint);
+}
+.text-field-mono {
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+}

@@ -1,0 +1,14 @@
+# Backend runtime dependencies (what `chess_tutor` imports), pinned to the versions of the development environment.
+# CI installs these to run `python -m unittest discover -s tests -t .` from `backend/`.
+#
+# Optional, not needed for the tests:
+#   pywebview   the desktop app window (`chess_tutor.desktop`; without it the default browser opens)
+#   anthropic==2.12.0   the `anthropic` LLM provider (imported only when that provider is chosen; the provider is
+#                       written for this 2.x release, which sends API version 2026-10-21)
+#   pyinstaller the desktop exe build (`packaging/build_exe.py`)
+chess==1.11.2
+fastapi==0.141.1
+starlette==1.6.0
+pydantic==2.13.5
+httpx==0.28.1
+uvicorn==0.53.0

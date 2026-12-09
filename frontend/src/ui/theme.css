@@ -1,0 +1,182 @@
+/* --- Theme -------------------------------------------------------------------
+  Every colour comes from three choices in Settings › Appearance, each an attribute on <html>:
+    data-bg      page background; the dark ones (slate, night) also make data-theme dark
+    data-board   board square colours
+    data-accent  the highlight colour ("look here", the current move, my side)
+  Surfaces, lines, text and hover/pressed shades follow from those. Options must match lib/appearance.ts, and
+  ui/theme.test.ts checks text contrast for every combination. Without attributes this is the Signal preset.
+
+  Judgement colours are fixed hues from shared/viz_palette.json, the same ones the board and the eval graph draw.
+*/
+
+:root {
+  color-scheme: light;
+
+  /* Light neutrals. Weight carries hierarchy more than colour; even faint text is ≥ 4.5:1 on every surface. */
+  --bg: #fafaf9;
+  --bg-raised: #ffffff;
+  --border: #e4e4e1;
+  --border-strong: #c8c8c4;
+  --text: #161616;
+  --text-muted: #52524f;
+  --text-faint: #63635f;
+
+  --bg-sunken: color-mix(in srgb, var(--text) 4%, var(--bg));
+  --bg-hover: color-mix(in srgb, var(--text) 7%, var(--bg-raised));
+  --bg-active: color-mix(in srgb, var(--text) 12%, var(--bg-raised));
+  --graph-area: color-mix(in srgb, var(--text) 8%, transparent);
+
+  /* Two-layer focus ring: a background-colour halo + an ink ring, visible on any surface and any board square. */
+  --focus-ring: var(--text);
+  --focus-halo: var(--bg-raised);
+
+  --shadow-1: none;
+  --shadow-2: 0 1px 2px rgba(0, 0, 0, 0.06), 0 10px 28px -14px rgba(0, 0, 0, 0.28);
+
+  /* Accent: --accent fills and marks, --accent-text is the text version. No text sits on an --accent fill: filled
+     controls use ink (--text). */
+  --accent: #ff4f1f;
+  --accent-text: #b8340a;
+  --accent-weak: color-mix(in srgb, var(--accent) 14%, transparent);
+
+  --board-light: #ececea;
+  --board-dark: #a6a6a2;
+
+  /* Status text */
+  --sem-good: #186b43;
+  --sem-warn: #8a5d00;
+  --sem-bad: #b8282e;
+
+  /* Judgement hues (viz_palette) and their text inks (≥ 4.5:1 on the badge tint). */
+  --judge-inaccuracy: #e69f00;
+  --judge-mistake: #d55e00;
+  --judge-blunder: #cc0000;
+  --judge-best: #009e73;
+  --ink-inaccuracy: #6f5000;
+  --ink-mistake: #983f00;
+  --ink-blunder: #a80000;
+  --ink-best: #006e52;
+  --badge-tint: 16%;
+  --badge-inaccuracy-fg: var(--ink-inaccuracy);
+  --badge-inaccuracy-bg: color-mix(in srgb, var(--judge-inaccuracy) var(--badge-tint), transparent);
+  --badge-mistake-fg: var(--ink-mistake);
+  --badge-mistake-bg: color-mix(in srgb, var(--judge-mistake) var(--badge-tint), transparent);
+  --badge-blunder-fg: var(--ink-blunder);
+  --badge-blunder-bg: color-mix(in srgb, var(--judge-blunder) var(--badge-tint), transparent);
+  --badge-best-fg: var(--ink-best);
+  --badge-best-bg: color-mix(in srgb, var(--judge-best) var(--badge-tint), transparent);
+
+  /* Fixed hues for charts and legends (Okabe-Ito, safe for red-green colour blindness). */
+  --ok-orange: #e69f00;
+  --ok-sky: #56b4e9;
+  --ok-vermillion: #d55e00;
+  --ok-purple: #cc79a7;
+}
+
+/* Dark neutrals (the Night background). */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #121212;
+  --bg-raised: #1a1a1a;
+  --border: #2e2e2e;
+  --border-strong: #4a4a47;
+  --text: #ededea;
+  --text-muted: #b0b0ab;
+  --text-faint: #9c9c96;
+
+  --shadow-2: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 10px 28px -14px rgba(0, 0, 0, 0.7);
+
+  --accent-text: #ff8050;
+
+  --sem-good: #3fbf87;
+  --sem-warn: #e8a317;
+  --sem-bad: #ff7b80;
+
+  --ink-inaccuracy: #e9c15a;
+  --ink-mistake: #f39a57;
+  --ink-blunder: #ff7b72;
+  --ink-best: #2fc79b;
+  --badge-tint: 20%;
+
+  /* The eval bar's black share is close to the background, so a light border holds its end. */
+  --evalbar-edge: #8f8f8b;
+}
+
+/* Backgrounds. Light ones only change the page colour; dark ones also bring their surfaces. */
+:root[data-bg='paper'] {
+  --bg: #f5f1e8;
+}
+:root[data-bg='mist'] {
+  --bg: #eef2f6;
+}
+:root[data-bg='sage'] {
+  --bg: #eef1ea;
+}
+:root[data-bg='slate'] {
+  --bg: #1e232b;
+  --bg-raised: #262c36;
+  --border: #333840;
+  --border-strong: #4a505a;
+  --text-muted: #bcc0c4;
+  --text-faint: #a9aba8;
+}
+
+/* Boards */
+:root[data-board='wood'] {
+  --board-light: #f0d9b5;
+  --board-dark: #b58863;
+}
+:root[data-board='green'] {
+  --board-light: #e9edda;
+  --board-dark: #7d9967;
+}
+:root[data-board='blue'] {
+  --board-light: #dee6ee;
+  --board-dark: #8ca2b8;
+}
+:root[data-board='sand'] {
+  --board-light: #f1e8d6;
+  --board-dark: #c7ae84;
+}
+:root[data-board='dusk'] {
+  --board-light: #a3a39f;
+  --board-dark: #6b6b67;
+}
+
+/* Accents. The dark-theme text versions are lighter. */
+:root[data-accent='red'] {
+  --accent: #e5484d;
+  --accent-text: #b8282e;
+}
+:root[data-accent='blue'] {
+  --accent: #2f5bea;
+  --accent-text: #2449c2;
+}
+:root[data-accent='green'] {
+  --accent: #26774a;
+  --accent-text: #216b42;
+}
+:root[data-accent='violet'] {
+  --accent: #8a3fd1;
+  --accent-text: #7230b0;
+}
+:root[data-accent='gold'] {
+  --accent: #e8a317;
+  --accent-text: #8a5d00;
+}
+:root[data-theme='dark'][data-accent='red'] {
+  --accent-text: #ff7b80;
+}
+:root[data-theme='dark'][data-accent='blue'] {
+  --accent-text: #8ea9ff;
+}
+:root[data-theme='dark'][data-accent='green'] {
+  --accent-text: #4cc38a;
+}
+:root[data-theme='dark'][data-accent='violet'] {
+  --accent-text: #c09af2;
+}
+:root[data-theme='dark'][data-accent='gold'] {
+  --accent-text: #e8a317;
+}

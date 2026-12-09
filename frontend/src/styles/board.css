@@ -1,0 +1,508 @@
+/* The overlay is an SVG with viewBox "0 0 8 8" laid over the board. */
+.board-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  touch-action: manipulation;
+  /* Keeps the overlay (z 30) and promotion dialog (z 40) from rising above the sticky page header (z 20). */
+  isolation: isolate;
+}
+
+.board-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+}
+
+/* One-line notice below the board (above, it would hide the arrow label and ranks 1–2); never blocks clicks. */
+.board-notice-anchor {
+  position: relative;
+}
+.board-notice {
+  position: absolute;
+  top: calc(100% + var(--sp-1));
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 35;
+}
+.board-notice[data-inside='true'] {
+  top: auto;
+  bottom: var(--sp-2);
+  left: var(--sp-2);
+  right: var(--sp-2);
+}
+.board-notice-text {
+  max-width: 100%;
+  padding: var(--sp-1) var(--sp-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  background: var(--bg-raised);
+  color: var(--text);
+  box-shadow: var(--shadow-2);
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+  text-align: center;
+}
+
+.variation-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-2);
+  margin-top: var(--sp-2);
+  padding: var(--sp-1) var(--sp-2);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-control);
+  background: var(--accent-weak);
+  font-size: var(--fs-sm);
+}
+.variation-branch {
+  margin-bottom: var(--sp-4);
+}
+.variation-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-2);
+  margin-bottom: var(--sp-2);
+}
+.variation-row > .line-moves {
+  flex: 1 1 12em;
+  min-width: 0;
+}
+.variation-confirm {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-2);
+  font-size: var(--fs-sm);
+}
+
+.variation-bar .btn {
+  margin-left: auto;
+  min-height: var(--hit);
+  white-space: nowrap;
+}
+
+.board-side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.review-stage .board-frame {
+  border-radius: var(--radius-board);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.14),
+    0 12px 30px -18px rgba(0, 0, 0, 0.45);
+}
+.review-stage .board-frame [id$='-board'] {
+  border-radius: var(--radius-board);
+}
+
+/* Eval bar | board, with the position strip above and the move navigation below in the board column. */
+.board-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px var(--sp-2);
+  align-items: stretch;
+}
+.board-row-nav,
+.board-row-strip {
+  grid-column: 2;
+}
+
+/*
+  Navigation row under the board with the settings gear as its last flex item, never on top of another button.
+  The empty ::before is as wide as the gear, so the navigation's auto margins centre it under the board; it adds
+  nothing to the line length (basis 0, negative margin for its gap) and gives way first when the row is tight.
+  .board-toolbar is the size container for the rules below: under the full row's width the previous / next words drop
+  (the icons, names and tooltips stay), on the narrowest phones the gaps tighten, and only past that does the gear wrap
+  to a line of its own.
+*/
+.board-toolbar {
+  container-type: inline-size;
+}
+.board-toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.board-toolbar-row::before {
+  content: '';
+  flex: 1 1 0;
+  max-width: calc(var(--hit) + var(--sp-2));
+  margin-right: calc(-1 * var(--sp-2));
+}
+.board-toolbar-row > .game-nav-row {
+  margin-inline: auto;
+}
+.board-toolbar-row > .board-settings {
+  flex: none;
+}
+/* A note for this spot under the board (the draw-cap chip). */
+.board-note {
+  margin: 0;
+  font-size: var(--fs-sm);
+}
+
+/* The gear and its popover. It opens upwards over the board, which is right above it in every layout, unless only
+   the room below fits it; BoardSettings sets the side and caps the height to the room on screen. */
+.board-settings {
+  position: relative;
+}
+/* Exactly --hit wide, so the spacer before the navigation matches it. Heavier than `.btn` (defined later). */
+.board-settings > .board-settings-gear {
+  width: var(--hit);
+  min-height: var(--hit);
+  padding: 0;
+}
+.board-settings-panel {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + var(--sp-2));
+  z-index: 30;
+  display: grid;
+  align-content: start;
+  gap: var(--sp-3);
+  width: min(340px, calc(100vw - 2 * var(--gutter)));
+  padding: var(--sp-4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-surface);
+  background: var(--bg-raised);
+  box-shadow: var(--shadow-2);
+  font-size: var(--fs-sm);
+}
+.board-settings-panel[data-side='below'] {
+  top: calc(100% + var(--sp-2));
+  bottom: auto;
+}
+.board-settings-panel[hidden] {
+  display: none;
+}
+.board-settings-title {
+  margin: 0;
+  font-size: var(--fs-md);
+}
+.board-settings-subtitle {
+  margin: 0 0 var(--sp-1);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.board-settings-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.board-settings-section {
+  display: grid;
+  gap: var(--sp-1);
+}
+
+/* All game navigation in one row: mistake jump | four joined move buttons | mistake jump. */
+.game-nav-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--sp-2);
+}
+/* Four bordered buttons joined into one group. Holding a button repeats, so long-press selection and context menu are off. */
+.game-nav {
+  display: flex;
+  justify-content: center;
+}
+/* Heavier than `.btn` (defined later) so it overrides corners and padding. */
+.game-nav > .game-nav-btn {
+  min-height: var(--hit);
+  margin-left: -1px;
+  border-radius: 0;
+  font-weight: 600;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.game-nav > .game-nav-btn:first-of-type {
+  margin-left: 0;
+  border-radius: var(--radius-control) 0 0 var(--radius-control);
+}
+.game-nav > .game-nav-btn:last-of-type {
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
+}
+.game-nav > .game-nav-btn:not(.game-nav-end) {
+  min-width: 7.5em;
+}
+.game-nav > .game-nav-end {
+  min-width: var(--hit);
+  padding: 0 10px;
+}
+/* Keeps the adjoining button from covering the focus ring. */
+.game-nav > .game-nav-btn:focus-visible {
+  position: relative;
+  z-index: 1;
+}
+.game-nav-icon {
+  flex: none;
+}
+/* Mistake jumps: a compact "?" with a pointer; the name is in `aria-label` and the shortcut in `title`. */
+.game-nav-row > .mistake-jump {
+  gap: 3px;
+  min-width: var(--hit);
+  min-height: var(--hit);
+  padding: 0 var(--sp-2);
+  font-weight: 700;
+}
+.mistake-jump-glyph {
+  font-family: var(--font-mono);
+  font-size: var(--fs-md);
+}
+.mistake-jump-arrow {
+  font-size: 0.75em;
+}
+/* A row narrower than the full row with the gear (~500px with a mouse, ~550px with 44px targets): the move buttons
+   drop their words, which stay as off-screen text for their names. Both rule sets are the same. */
+@container (max-width: 519px) {
+  .game-nav > .game-nav-btn:not(.game-nav-end) {
+    min-width: var(--hit);
+    padding: 0 10px;
+  }
+  .game-nav-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+@media (pointer: coarse) {
+  @container (max-width: 579px) {
+    .game-nav > .game-nav-btn:not(.game-nav-end) {
+      min-width: var(--hit);
+      padding: 0 10px;
+    }
+    .game-nav-text {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+}
+/* Narrowest phones (icon row + gear ~330px with 44px targets): tighter gaps and no centring spacer. A wrapped gear
+   stays at the right end, where its popover (anchored to its right edge) fits on the screen. */
+@container (max-width: 359px) {
+  .board-toolbar-row,
+  .game-nav-row {
+    gap: var(--sp-1);
+  }
+  .board-toolbar-row {
+    justify-content: flex-end;
+  }
+  .board-toolbar-row::before {
+    display: none;
+  }
+}
+
+/* Piece images sit on the light-square colour in every theme so black pieces stay visible (13.5:1). */
+/* Height matches the image chip (22px) so the row doesn't jump when material is equal. */
+.material-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px var(--sp-2);
+  min-height: 22px;
+}
+.material-sides {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px var(--sp-2);
+}
+.material-side {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--text);
+  font-weight: 600;
+}
+.material-who {
+  margin-right: 2px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.material-pieces {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 4px;
+  border-radius: 6px;
+}
+.material-piece-group {
+  display: inline-flex;
+  align-items: center;
+}
+.material-piece {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+}
+.material-piece + .material-piece {
+  margin-left: -7px;
+}
+.material-piece svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* Dark in every theme: it sits on the light-square colour. */
+.material-times {
+  margin-left: 1px;
+  color: #1c1c1c;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+/* The explained line's step `Line ◀ k/N ▶` + the solid arrow in words, inside the summary card. */
+.line-stepper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-3);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.stepper .btn {
+  min-height: var(--hit);
+  min-width: var(--hit);
+  padding: 0 var(--sp-2);
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+.stepper-label {
+  color: var(--text-muted);
+}
+
+.stepper .num {
+  min-width: 3.2em;
+  text-align: center;
+  color: var(--text);
+}
+
+.stepper-caption {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+  color: var(--text);
+}
+
+.line-strip {
+  display: flex;
+  gap: var(--sp-2);
+  /* Anchors the thumbnails' off-screen absolute text here; otherwise it widens the page on phones. */
+  position: relative;
+  overflow-x: auto;
+  padding-bottom: var(--sp-2);
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+}
+
+.line-strip > * {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+
+/* A line as text: moves joined by arrows, wrapping between moves only (`LineStrip`, `VariationTree`). The arrow is
+   drawn by CSS and hidden from screen readers; the list already says the moves follow each other. */
+.line-moves {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+}
+.line-moves > li {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 2px;
+  white-space: nowrap;
+}
+.line-moves > li + li::before {
+  content: '→' / '';
+  padding: 0 6px;
+  color: var(--text-faint);
+}
+.line-moves > li.is-active {
+  border-radius: var(--radius-row);
+  background: var(--accent-weak);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+.line-moves-more {
+  color: var(--text-muted);
+}
+/* A move in a variation line: a text button; the current move gets the accent strip and bold (never colour alone). */
+.line-move {
+  min-height: var(--hit);
+  padding: 0 4px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: var(--radius-row);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.line-move:hover {
+  background: var(--bg-hover);
+}
+.line-move[aria-current='true'] {
+  border-bottom-color: var(--accent);
+  background: var(--accent-weak);
+  font-weight: 700;
+}
+
+.mini-board {
+  width: 108px;
+}
+
+@media (min-width: 1024px) {
+  .mini-board {
+    width: 132px;
+  }
+}
+
+.mini-caption {
+  margin-top: var(--sp-1);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  text-align: center;
+}

@@ -1,0 +1,6 @@
+# What the release build (`.github/workflows/release.yml`) installs: the backend runtime, the optional packages the exe
+# bundles (the app window and the Claude API provider, pinned as in backend/requirements.txt), and PyInstaller.
+-r ../backend/requirements.txt
+anthropic==2.12.0
+pywebview==6.2.1
+pyinstaller==6.22.3

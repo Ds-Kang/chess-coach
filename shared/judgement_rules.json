@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "note_ko": "Copy of the move-judgement rules. The reference values are the constants in backend/chess_tutor/analysis/severity.py (the PyInstaller exe does not ship shared/, so the backend does not depend on this file). The frontend frontend/src/lib/judgement.ts reads this file, and backend/tests/test_shared_parity.py checks both sides match. Unit: scores in pawns (engine centipawns / 100; pawn 1, knight/bishop 3, rook 5, queen 9). cp is clamped at ±cp_clamp and mate counts as ±pawn_clamp. thresholds are [threshold, label] from largest to smallest; the first label with drop ≥ threshold is the judgement (ok if none). When the distance to the nearest threshold is at most near_sigmas × sigma (= 0.2), it is near_threshold. Decided positions: if the mover is at least decided_pawns up before the move and still at least that after it, the move is ok (not a mistake); at or below -decided_pawns before the move, the judgement is withheld. Best set: every move that drops less than best_set_pawns from the best evaluation is a best move. A played move that is MultiPV 1 is always in the set (the drop in the judging search is measurement noise, label ok); otherwise it joins when the label is ok and the drop is below best_set_pawns or it is in the set (withheld judgements excluded). For a move in the set the screen writes 'no drop' instead of the drop number.",
+  "thresholds": [[2.0, "blunder"], [1.0, "mistake"], [0.5, "inaccuracy"]],
+  "sigma": 0.1,
+  "near_sigmas": 2,
+  "decided_pawns": 5.0,
+  "best_set_pawns": 0.2,
+  "cp_clamp": 1000,
+  "pawn_clamp": 10.0
+}

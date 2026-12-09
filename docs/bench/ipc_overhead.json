@@ -1,0 +1,93 @@
+{
+  "engine": "stockfish-windows-x86-64-universal.exe",
+  "n_positions": 12,
+  "budgets": [
+    50000,
+    150000,
+    400000,
+    800000
+  ],
+  "results": [
+    {
+      "nodes": 50000,
+      "isolate": false,
+      "n": 12,
+      "wall_median_s": 0.0411,
+      "engine_median_s": 0.0405,
+      "overhead_median_s": 0.0007,
+      "overhead_pct": 1.7,
+      "nps_median": 1236075
+    },
+    {
+      "nodes": 150000,
+      "isolate": false,
+      "n": 12,
+      "wall_median_s": 0.1207,
+      "engine_median_s": 0.1195,
+      "overhead_median_s": 0.001,
+      "overhead_pct": 0.9,
+      "nps_median": 1258475
+    },
+    {
+      "nodes": 400000,
+      "isolate": false,
+      "n": 12,
+      "wall_median_s": 0.3196,
+      "engine_median_s": 0.3185,
+      "overhead_median_s": 0.0011,
+      "overhead_pct": 0.3,
+      "nps_median": 1256193
+    },
+    {
+      "nodes": 800000,
+      "isolate": false,
+      "n": 12,
+      "wall_median_s": 0.6388,
+      "engine_median_s": 0.6375,
+      "overhead_median_s": 0.001,
+      "overhead_pct": 0.2,
+      "nps_median": 1256218
+    },
+    {
+      "nodes": 50000,
+      "isolate": true,
+      "n": 12,
+      "wall_median_s": 0.0597,
+      "engine_median_s": 0.04,
+      "overhead_median_s": 0.0198,
+      "overhead_pct": 33.2,
+      "nps_median": 1250062
+    },
+    {
+      "nodes": 150000,
+      "isolate": true,
+      "n": 12,
+      "wall_median_s": 0.1437,
+      "engine_median_s": 0.124,
+      "overhead_median_s": 0.0198,
+      "overhead_pct": 13.8,
+      "nps_median": 1210605
+    },
+    {
+      "nodes": 400000,
+      "isolate": true,
+      "n": 12,
+      "wall_median_s": 0.3641,
+      "engine_median_s": 0.3445,
+      "overhead_median_s": 0.0198,
+      "overhead_pct": 5.4,
+      "nps_median": 1162708
+    },
+    {
+      "nodes": 800000,
+      "isolate": true,
+      "n": 12,
+      "wall_median_s": 0.6864,
+      "engine_median_s": 0.667,
+      "overhead_median_s": 0.0197,
+      "overhead_pct": 2.9,
+      "nps_median": 1202108
+    }
+  ],
+  "process_boot_s": 0.183
+}

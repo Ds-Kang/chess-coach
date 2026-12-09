@@ -1,0 +1,137 @@
+/* --- Indicators: ① nothing ② skeleton ③ deterministic progress ------------------- */
+
+/*
+  ① Nothing: under 250ms nothing is drawn.
+     With this class the skeleton appears after 250ms.
+*/
+.defer-indicator {
+  animation: appear-after-delay 1ms linear var(--no-indicator-ms) both;
+}
+
+@keyframes appear-after-delay {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/*
+  ② Skeleton: reserves the shape in advance. Never spins.
+  The shimmer moves a pseudo-element with transform, which runs on the compositor (background-position animation
+  repainted every frame).
+*/
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-sunken);
+  border-radius: var(--radius-row);
+}
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, var(--bg-hover), transparent);
+  animation: skeleton-sweep 1.4s ease-in-out infinite;
+}
+
+@keyframes skeleton-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-title {
+  height: 28px;
+  width: min(320px, 60%);
+  margin-bottom: var(--sp-3);
+}
+.skeleton-line {
+  height: 14px;
+  width: 100%;
+  margin-bottom: var(--sp-2);
+}
+.skeleton-line:nth-of-type(even) {
+  width: 82%;
+}
+.skeleton-block {
+  height: 220px;
+  width: 100%;
+  margin-top: var(--sp-3);
+}
+.skeleton-board {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+}
+
+.page-skeleton {
+  padding: var(--sp-4) 0;
+}
+
+/* ③ Deterministic progress: shows the remaining amount and ETA as numbers too. */
+.progress {
+  height: 8px;
+  width: 100%;
+  border-radius: var(--radius-chip);
+  background: var(--bg-sunken);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+/* The filled amount uses `transform: scaleX(ratio)`; changing width re-runs layout every time. */
+.progress-bar {
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  transition: transform 140ms linear;
+}
+
+.progress-label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  margin-top: var(--sp-1);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+  Unknown total (Lichess stream). Flows sideways instead of spinning — the same means as the ② skeleton.
+  The number (games read) is in the text beside it; the bar only says "still going".
+*/
+.progress-indeterminate {
+  position: relative;
+  overflow: hidden;
+  background: var(--accent-weak);
+  transform: none;
+}
+.progress-indeterminate::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  animation: skeleton-sweep 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Static stripes. A full bar would read as "done". */
+  .progress-indeterminate {
+    background: repeating-linear-gradient(
+      45deg,
+      var(--accent-weak) 0 6px,
+      transparent 6px 12px
+    );
+  }
+  .progress-indeterminate::after {
+    display: none;
+  }
+}

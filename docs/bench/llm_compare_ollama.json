@@ -1,0 +1,133 @@
+{
+ "provider": "ollama",
+ "positions": 12,
+ "rounds": 2,
+ "locale": "en",
+ "question": "Why was it bad?",
+ "temperature": 0.3,
+ "max_tokens": 700,
+ "budget": "chat",
+ "cap_min": 45.0,
+ "note": "8 GB GPU, Ollama 0.40.16; gemma4 fully on the GPU, ministral-3:8b 84% on the GPU (the rest on the CPU)",
+ "position_mix": {
+  "blunder/quiet": 3,
+  "inaccuracy/quiet": 5,
+  "inaccuracy/tactical": 1,
+  "mistake/quiet": 2,
+  "mistake/tactical": 1
+ },
+ "configs": [
+  {
+   "name": "gemma4:e4b-it-qat think=off",
+   "model": "gemma4:e4b-it-qat",
+   "think": "off",
+   "num_ctx": null,
+   "calls": 24,
+   "errors": 0,
+   "empty_answers": 0,
+   "cold": {
+    "ttft_s": 77.683,
+    "total_s": 78.692,
+    "load_s": 75.079,
+    "ok": true
+   },
+   "warm_ttft_s": {
+    "median": 2.63,
+    "p90": 2.68
+   },
+   "warm_total_s": {
+    "median": 3.53,
+    "p90": 3.67
+   },
+   "warm_prefill_s_median": 0.54,
+   "repeat_ttft_s": {
+    "median": 2.15,
+    "p90": 2.65
+   },
+   "repeat_total_s": {
+    "median": 3.19,
+    "p90": 3.39
+   },
+   "first_event_s_median": 2.63,
+   "thinking_chars_median": 0.0,
+   "output_tokens_median": 102.0,
+   "input_tokens_median": 2633.0,
+   "tokens_per_s_median": 116.9,
+   "chars_median": 378.5,
+   "verify_pass_rate": 0.833,
+   "violations_per_answer": 0.21,
+   "issue_kinds": {
+    "unsupported_move": 3,
+    "tone": 1,
+    "material_mismatch": 1
+   },
+   "cut_rate": 0.0,
+   "vram_before_mib": 813,
+   "vram_peak_mib": 5171,
+   "placement": {
+    "size_mib": 2954,
+    "vram_mib": 2954,
+    "gpu_share": 1.0,
+    "context_length": 8192
+   },
+   "stopped_early": null
+  },
+  {
+   "name": "ministral-3:8b think=off",
+   "model": "ministral-3:8b",
+   "think": "off",
+   "num_ctx": null,
+   "calls": 24,
+   "errors": 0,
+   "empty_answers": 0,
+   "cold": {
+    "ttft_s": 82.657,
+    "total_s": 86.494,
+    "load_s": 65.228,
+    "ok": true
+   },
+   "warm_ttft_s": {
+    "median": 3.04,
+    "p90": 3.09
+   },
+   "warm_total_s": {
+    "median": 7.49,
+    "p90": 8.4
+   },
+   "warm_prefill_s_median": 0.85,
+   "repeat_ttft_s": {
+    "median": 2.26,
+    "p90": 3.06
+   },
+   "repeat_total_s": {
+    "median": 7.73,
+    "p90": 8.42
+   },
+   "first_event_s_median": 3.04,
+   "thinking_chars_median": 0.0,
+   "output_tokens_median": 164.0,
+   "input_tokens_median": 2691.0,
+   "tokens_per_s_median": 33.55,
+   "chars_median": 627.0,
+   "verify_pass_rate": 0.583,
+   "violations_per_answer": 0.71,
+   "issue_kinds": {
+    "unsupported_move": 5,
+    "unsupported_tactic": 5,
+    "piece_mismatch": 3,
+    "unsupported_positional": 2,
+    "tone": 2
+   },
+   "cut_rate": 0.0,
+   "vram_before_mib": 805,
+   "vram_peak_mib": 7166,
+   "placement": {
+    "size_mib": 6287,
+    "vram_mib": 5292,
+    "gpu_share": 0.842,
+    "context_length": 8192
+   },
+   "stopped_early": null
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+/*
+  The free facts of the current position in one small strip above the board. Items wrap as whole units; a thin rule
+  sits in the gap before each item, and the one that starts a wrapped line falls outside the clipped strip.
+*/
+.position-strip {
+  --strip-gap: var(--sp-3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px var(--strip-gap);
+  min-height: 24px;
+  overflow: hidden;
+  font-size: var(--fs-sm);
+  line-height: 1.3;
+}
+.position-strip-item {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px var(--sp-1);
+  min-width: 0;
+}
+.position-strip-item + .position-strip-item::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: calc(var(--strip-gap) / -2);
+  border-left: 1px solid var(--border-strong);
+}
+.position-strip .san {
+  font-weight: 600;
+}
+.position-strip .badge {
+  min-width: 22px;
+  height: 20px;
+  font-size: 12px;
+}
+.position-strip-icon {
+  flex: none;
+  color: var(--text-muted);
+}
+.position-strip-tag {
+  padding: 0 6px;
+  border-radius: var(--radius-chip);
+  color: var(--badge-mistake-fg);
+  background: linear-gradient(var(--badge-mistake-bg), var(--badge-mistake-bg)), var(--bg-raised);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+}
+/* Rare (non-standard games) and a whole sentence: a line of its own. */
+.position-strip-note {
+  flex-basis: 100%;
+}

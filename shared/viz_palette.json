@@ -1,0 +1,316 @@
+{
+  "version": 2,
+  "note_ko": "Single source for the board's visual elements. It holds no words: the names of its entries come from the frontend packs (i18n/*/palette.ts) by the entry keys. The backend and the frontend (frontend/src/board/viz.ts, overlay SVG) both read it. Review-board arrows use only three role colours: blue = my side's moves (the explained line, best), vermillion = the opponent's moves (threats, counter-play), grey = the move actually played. Blue and vermillion are Okabe-Ito as is; grey is neutral. Meaning is carried not by colour but by emphasis (solid vs faint dashed), the per-role dash shape (ghost_dash) and the label pill's glyph and text. Never build UI that relies on colour alone — contrast_note_ko below gives the numbers why.",
+  "units_ko": "Widths, dashes and pattern sizes are all in normalised units where one square side = 1.0. With 45px squares, width 0.14 = 6.3px. An SVG with an 8x8 viewBox can use them as is; chess.svg uses 45px squares, so multiply by 45.",
+  "contrast_method_ko": "WCAG 2.x relative-luminance contrast ratio. Arrow colours were measured against both the light square #F0D9B5 and the dark square #B58863; square fills against their real colour after alpha compositing.",
+  "replaces_ko": "The old best/played pair (green #15781B / red #C0392B) looks the same with red-green colour blindness, so it is not used.",
+  "semantic": {
+    "best": {
+      "color": "#0072B2",
+      "dash": null,
+      "width": 0.14,
+      "glyph": "●",
+      "okabe_ito_ko": "blue",
+      "contrast_note_ko": "Light square 3.78:1 / dark square 1.65:1. On dark squares colour is not enough, so the shared outline (85% black) draws the edge. Reads at 4.05:1 on black pieces. This is the colour of the role mine (my side's move). The real distinguishers are the solid line (emphasis.solid, 0.14) and the pill's ●."
+    },
+    "played": {
+      "color": "#595959",
+      "dash": null,
+      "width": 0.12,
+      "glyph": "▲",
+      "okabe_ito_ko": "grey (neutral, outside Okabe-Ito)",
+      "contrast_note_ko": "Light square 5.10:1 / dark square 2.22:1, the highest dark-square contrast of the arrow colours. 3.00:1 on black pieces. Against best (#0072B2) 1.35:1 and threat (#D55E00) 1.81:1, so brightness separates them a little, but the real distinguishers are the long dash (roles.played.ghost_dash) and ▲. This is the colour of the role played (the move actually played). The label text is chosen by the screen from the viewer's side ('my move' / 'opponent's move'); the pack's palette.arrow.played is the neutral text. When it equals the best move this arrow is not drawn; 'played' is appended to the single best arrow instead."
+    },
+    "alt": {
+      "color": "#0072B2",
+      "dash": "0.16 0.1",
+      "width": 0.07,
+      "glyph": "○",
+      "okabe_ito_ko": "blue (same as best)",
+      "contrast_note_ko": "Exactly the same colour as best (1.00:1): the old sky blue (#56B4E9) was dropped and merged into a 'faint version of best'. On the review board it is drawn only with emphasis.ghost (opacity 0.45, width 0.07, dashed). The faint composite is 1.81:1 on light / 1.37:1 on dark squares, so the outline (alpha 0.5 on the faint version) draws the edge. Width, dash and opacity say 'secondary candidate'; what it is comes from the legend and the off-screen summary text."
+    },
+    "threat": {
+      "color": "#D55E00",
+      "dash": null,
+      "width": 0.12,
+      "glyph": "✕",
+      "okabe_ito_ko": "vermillion",
+      "contrast_note_ko": "Light square 2.82:1 / dark square 1.23:1. On dark squares the outline draws the edge, so never turn the outline off. 5.43:1 on black pieces. Against best (#0072B2) only 1.34:1, so brightness barely separates them (hue still separates blue from orange, also with red-green colour blindness) — on the solid line the pill's ✕ and text ('opponent …') separate them, on the faint version the short dot pattern (roles.opponent.ghost_dash) does. This is the colour of the role opponent (the opponent's moves). A prevented threat (one the played move stopped) is not drawn."
+    },
+    "plan": {
+      "color": "#0072B2",
+      "dash": "0.1 0.1",
+      "width": 0.09,
+      "glyph": "→",
+      "okabe_ito_ko": "blue (same as best)",
+      "contrast_note_ko": "Same colour as best (1.00:1). The old teal was dropped: a plan is drawn only when the user points at a fact line and asks for an explanation, so it plays the same role as the solid explained line at that moment. It is a polyline joining a piece's route (maneuver), so only the last segment gets an arrowhead, and the short even dash says 'not played yet'."
+    },
+    "break": {
+      "color": "#0072B2",
+      "dash": "0.26 0.08",
+      "width": 0.1,
+      "glyph": "↑",
+      "okabe_ito_ko": "blue (same as best)",
+      "contrast_note_ko": "Same colour as best (1.00:1). The old orange (#E69F00) was dropped. The review board does not draw pawn-break arrows by default (one line at a time); the entry stays for the dev screens and the Python sketch. Long dash, short gap (0.26 0.08) and ↑ are the distinguishers."
+    },
+    "pin": {
+      "color": "#111111",
+      "dash": "0.06 0.09",
+      "width": 0.05,
+      "glyph": "⊘",
+      "okabe_ito_ko": "black",
+      "outline": {
+        "color": "#FFFFFF",
+        "alpha": 0.9
+      },
+      "contrast_note_ko": "Light square 13.76:1 / dark square 5.99:1, the highest contrast. But on black pieces it is 1.11:1 and disappears, so this entry alone replaces the shared (black) outline with white (an item.outline overrides the shared outline). Drawn thinnest (0.05) as background information that does not count towards the four-meaningful-arrows limit."
+    },
+    "counterfactual": {
+      "color": "#0072B2",
+      "dash": "0.32 0.1",
+      "width": 0.16,
+      "glyph": "◆",
+      "okabe_ito_ko": "blue (same as best)",
+      "contrast_note_ko": "Exactly the same colour as best (contrast 1.00:1). The user's 'instead X?' is a candidate of the same family as the best move, so the colour is shared on purpose. On the review board it is drawn as the solid line (the explained line) of the 'before the move' view, and the pill's ◆ 'instead' separates it from best (best then drops to the faint version). This entry's dash (long dash) and width 0.16 are used only where it is drawn without emphasis, as in the dev screens."
+    }
+  },
+  "roles": {
+    "note_ko": "The three roles of review-board arrows. Colours come from the semantic entries (not repeated here). Roles are **from the viewer's side**: moves of my pieces are mine (blue), moves of the opponent's pieces are opponent (vermillion), and the move actually played is played (grey) whoever played it. So when viewing an opponent move, 'the opponent's best' is vermillion and 'my counter' is blue. The faint version (emphasis.ghost) has no pill, so ghost_dash carries the role: blue = normal dash, vermillion = short dot pattern, grey = long dash.",
+    "mine": {
+      "semantic": "best",
+      "ghost_dash": "0.16 0.1"
+    },
+    "opponent": {
+      "semantic": "threat",
+      "ghost_dash": "0.05 0.1"
+    },
+    "played": {
+      "semantic": "played",
+      "ghost_dash": "0.3 0.1",
+      "ghost_opacity": 0.7
+    }
+  },
+  "emphasis": {
+    "note_ko": "Per screen at most 1 solid arrow + 2 faint arrows, and a label pill only on the solid one. Solid = the 'next move' of the line being explained. Faint = a threat or decent alternative that may come next (only at line step 0). A faint arrow is grouped as a whole (outline included) and given opacity, so the outline does not show through over the main line.",
+    "max_solid": 1,
+    "max_ghost": 2,
+    "max_pills": 1,
+    "solid": {
+      "opacity": 0.6,
+      "width": 0.1,
+      "pill": true,
+      "head_scale": 1,
+      "outline_alpha": 0.55
+    },
+    "ghost": {
+      "opacity": 0.45,
+      "width": 0.06,
+      "pill": false,
+      "head_scale": 0.7,
+      "outline_alpha": 0.4,
+      "contrast_note_ko": "Composited at opacity 0.45: blue 1.81:1 on light / 1.37:1 on dark squares, vermillion 1.59:1 / 1.13:1, grey (opacity 0.7) 2.88:1 / 1.73:1. Low on purpose: faint means 'secondary', and the shape (dash, thin line, small head) plus the outline (alpha 0.4) draw the edge."
+    }
+  },
+  "converge": {
+    "max_angle_deg": 90,
+    "spacing": 0.08,
+    "tip_inside": 0.22,
+    "note_ko": "When two arrows end on the same square and their directions are less than 90 degrees apart, the heads overlap (e.g. in the before-move view best Nxe5 and the grey played dxe5 are about 72 degrees apart). The more important arrow (solid, then the faint one chosen first) goes to the square centre; the other stops spacing beyond the first head's base, so the two heads are separated by their distance from the target centre. The pulled-back tip still stops tip_inside inside the target square's edge — a tip in, or a head body over, a neighbouring square reads as a move to that square (checked: at 0.06 the head of Rd8→d5 sat over d6). Straight arrows stop 0.28 from the centre, diagonals 0.49, knight moves 0.34. Unit: one square side = 1.0. No new colours (contrast as in the entries above)."
+  },
+  "squares": {
+    "last_move": {
+      "fill": "#F2D024",
+      "alpha": 0.45,
+      "pattern": null,
+      "outline": "#00000055",
+      "contrast_note_ko": "After compositing, light square 1.05:1 / dark square 1.41:1 — the fill alone is nearly invisible on light squares; the outline #00000055 draws the square's border. Only this entry has pattern null: the last move is a position marker, not a judgement, so it may be drawn under other square marks."
+    },
+    "worst_piece": {
+      "fill": "#CC79A7",
+      "alpha": 0.4,
+      "pattern": "hatch45",
+      "outline": "#00000066",
+      "contrast_note_ko": "After compositing, light 1.35:1 / dark 1.00:1 — the fill disappears completely on dark squares. hatch45 (45-degree hatching) is the only mark that survives. Never paint the colour without the pattern."
+    },
+    "hanging": {
+      "fill": "#D55E00",
+      "alpha": 0.4,
+      "pattern": "dots",
+      "outline": "#000000AA",
+      "contrast_note_ko": "After compositing, light 1.51:1 / dark 1.11:1. The dot pattern separates it from worst_piece (hatching). When both marks fall on one square, hanging is drawn on top (the more urgent fact). Square border #000000AA: light 6.53:1 / dark 4.18:1, so the square stays above 3:1 even on dark squares where the pattern is invisible (the old #00000066 gave 2.73 / 2.30)."
+    },
+    "open_file": {
+      "fill": "#56B4E9",
+      "alpha": 0.22,
+      "pattern": "vstripe",
+      "outline": null,
+      "contrast_note_ko": "After compositing, light 1.13:1 / dark 1.04:1, the faintest. It is background information on purpose, so alpha is low and there is no outline. It covers all 8 squares of a file, so the direction of the vertical stripes (vstripe) carries the meaning."
+    },
+    "selected": {
+      "fill": "#009E73",
+      "alpha": 0.35,
+      "pattern": null,
+      "outline": "#000000AA",
+      "contrast_note_ko": "After compositing, light 1.42:1 / dark 1.12:1. It is feedback for the user's own action, so to keep it on a separate layer from the fact marks (patterned squares) it uses no pattern and a strong outline (#000000AA) instead."
+    },
+    "motif_piece": {
+      "fill": "#0072B2",
+      "alpha": 0.25,
+      "pattern": null,
+      "outline": "#000000CC",
+      "contrast_note_ko": "Drawn only when a tactic line is pointed at. After compositing, light 1.38:1 / dark 1.21:1, so the fill is barely visible — the strong border (#000000CC) is the mark. Having no pattern is itself what separates it from motif_target (diagonal hatching). Never make users tell them apart by colour."
+    },
+    "motif_target": {
+      "fill": "#D55E00",
+      "alpha": 0.35,
+      "pattern": "hatch135",
+      "outline": "#000000AA",
+      "contrast_note_ko": "Drawn only when a tactic line is pointed at. After compositing, light 1.43:1 / dark 1.10:1. The 135-degree hatching (hatch135, pattern lines 2.82:1 light / 1.23:1 dark) is the pattern, and the square border #000000AA (6.53:1 light / 4.18:1 dark) is the mark that stays above 3:1 on dark squares. Its direction is opposite to worst_piece's 45-degree hatching, and no other square marks are drawn in a tactic view (a hover view draws only the hovered squares)."
+    },
+    "legal_target": {
+      "fill": "#009E73",
+      "alpha": 0.3,
+      "pattern": "center_dot",
+      "outline": null,
+      "contrast_note_ko": "After compositing, light 1.35:1 / dark 1.11:1. Same colour family as selected (the interaction layer), told apart by a single centre dot. For a capture a ring around the square may be drawn instead of the dot."
+    },
+    "weak_point": {
+      "fill": "#D55E00",
+      "alpha": 0,
+      "pattern": "corner_ticks",
+      "outline": null,
+      "role_color": true,
+      "border": "#000000AA",
+      "contrast_note_ko": "Drawn only when a weakness or key-square line is pointed at. No fill; four corner brackets (corner_ticks) are the mark. The line colour is the role colour (role_color): blue #0072B2 when it favours the viewer (3.78:1 light / 1.65:1 dark), vermillion #D55E00 when it favours the opponent (2.82:1 / 1.23:1). Colour alone is invisible on dark squares, so each bracket first gets a black border #000000AA (6.56:1 light / 4.19:1 dark) — that border is the mark above 3:1. The board colours are a single board.light/dark regardless of theme, so the values are the same in light and dark themes. Not drawn when the same square has hanging (hanging wins)."
+    },
+    "key_square": {
+      "fill": "#0072B2",
+      "alpha": 0,
+      "pattern": "inset_ring",
+      "outline": null,
+      "role_color": true,
+      "border": "#000000AA",
+      "contrast_note_ko": "Drawn only when a weakness or key-square line is pointed at. A second border inset 0.12 inside the square (inset_ring) is the mark — its shape separates it from weak_point's corner brackets. The line colour is the role colour (whose piece benefits), on top of a black border #000000AA (6.56:1 light / 4.19:1 dark). Used for knights and bishops on outposts and rooks on the opponent's second rank."
+    },
+    "passed_path": {
+      "fill": "#D55E00",
+      "alpha": 0,
+      "pattern": "chevron",
+      "outline": null,
+      "role_color": true,
+      "border": "#000000AA",
+      "contrast_note_ko": "Drawn only when a weakness or key-square line is pointed at. The pawn's square gets a small chevron in its corner pointing towards promotion (↑, the same glyph family as a pawn advance); the squares left to the promotion square get a centre dot. Line and dot colours are the role colour, on top of a black border #000000AA (6.56:1 light / 4.19:1 dark)."
+    }
+  },
+  "patterns": {
+    "note_ko": "Shape definitions that squares[*].pattern points to. The sizes live in one place so Python and TS draw the same picture. Units as in units_ko (one square side = 1.0). Pattern lines and dots use the square's fill at alpha 1.0.",
+    "hatch45": {
+      "kind": "line",
+      "angle_deg": 45,
+      "period": 0.18,
+      "stroke_width": 0.05,
+      "note_ko": "45-degree parallel hatching, about 8 lines per square."
+    },
+    "hatch135": {
+      "kind": "line",
+      "angle_deg": 135,
+      "period": 0.18,
+      "stroke_width": 0.05,
+      "note_ko": "135-degree parallel hatching (opposite to hatch45). The piece a tactic targets (motif_target)."
+    },
+    "dots": {
+      "kind": "dot",
+      "period": 0.25,
+      "radius": 0.05,
+      "offset": [0.125, 0.125],
+      "note_ko": "Square grid of dots, 4x4 per square."
+    },
+    "vstripe": {
+      "kind": "line",
+      "angle_deg": 90,
+      "period": 0.25,
+      "stroke_width": 0.08,
+      "note_ko": "Vertical stripes, 4 per square. The direction only reads when it covers a whole file."
+    },
+    "center_dot": {
+      "kind": "dot",
+      "period": 1.0,
+      "radius": 0.16,
+      "offset": [0.5, 0.5],
+      "note_ko": "One dot in the centre of the square."
+    },
+    "corner_ticks": {
+      "kind": "shape",
+      "inset": 0.06,
+      "length": 0.22,
+      "stroke_width": 0.06,
+      "border_width": 0.035,
+      "note_ko": "L-shaped brackets in the four corners of the square (a target). Set inset from the corner, with arm length length. The border is drawn first in black, border_width wider on each side of the line. Does not cover the middle of the piece."
+    },
+    "inset_ring": {
+      "kind": "shape",
+      "inset": 0.12,
+      "stroke_width": 0.07,
+      "border_width": 0.035,
+      "radius": 0.06,
+      "note_ko": "A second border drawn inset inside the square (no fill, corner radius radius)."
+    },
+    "chevron": {
+      "kind": "shape",
+      "inset": 0.06,
+      "size": 0.26,
+      "stroke_width": 0.06,
+      "border_width": 0.035,
+      "dot_radius": 0.09,
+      "note_ko": "A chevron in the corner of the pawn's square (pointing towards promotion, size size) plus a dot in the centre of each square left to promotion (radius dot_radius). When the board is flipped the chevron flips on screen too."
+    }
+  },
+  "judgement": {
+    "note_ko": "A small round badge in the top-right corner of the destination square (diameter 0.34 squares, attached to the corner so it does not cover the middle of the piece). Even with two characters like '??' the circle is not stretched; the text is narrowed instead. Per contract section 1 it is drawn only after the final budget (analysis_final_ms) is reached — before that only the depth chip shows. The glyph must be bold and at least 0.62 of the diameter (about 14pt bold at 45px squares) for the contrast below to meet the WCAG large-text 3:1 rule.",
+    "inaccuracy": {
+      "glyph": "?!",
+      "color": "#E69F00",
+      "text": "#000000",
+      "contrast_note_ko": "Text/badge 9.32:1, the highest. Badge vs light square only 1.64:1, so the badge circle always gets an outline."
+    },
+    "mistake": {
+      "glyph": "?",
+      "color": "#D55E00",
+      "text": "#FFFFFF",
+      "contrast_note_ko": "Text/badge 3.87:1. Below 4.5:1 for body text but above 3:1 for large bold text — so the glyph must never be drawn small. Same colour as the opponent arrow (semantic.threat), but a different layer (corner circle vs arrow), so the two are not confused on one screen."
+    },
+    "blunder": {
+      "glyph": "??",
+      "color": "#CC0000",
+      "text": "#FFFFFF",
+      "contrast_note_ko": "Text/badge 5.89:1. The only colour outside Okabe-Ito (fixed by the contract) — only 1.52:1 against mistake (#D55E00), so colour barely separates them. Severity is carried by the number of glyphs (? vs ??). The circle is not stretched for two characters — the letter spacing is narrowed to fit the 0.34-square circle (a stretched pill covered the piece's head)."
+    },
+    "book": {
+      "color": "#6B6B6B",
+      "text": "#FFFFFF",
+      "contrast_note_ko": "Opening theory move (judgement ok + book). A neutral colour that says neither good nor bad — it overlaps neither the judgement colours (orange, red) nor best's blue. The meaning is carried by the text label, not the colour; it is a word, so it has no glyph here and the badge text comes from the frontend pack (judgement.bookBadge). Text/badge 5.33:1, badge vs light square 3.88:1 / dark square 1.69:1, so on dark squares the shared outline draws the edge. With two characters it is squeezed into the board circle like '??'. Even for a theory move, losing more than a pawn lets the mistake badge (?, ??) win."
+    },
+    "ok": {
+      "glyph": "",
+      "color": "#009E73",
+      "text": "#FFFFFF",
+      "contrast_note_ko": "The glyph is an empty string — no badge at all for a decent move (the board stays clean). The colour is used only for the legend and the list dots. Text/badge 3.42:1."
+    }
+  },
+  "board": {
+    "light": "#F0D9B5",
+    "dark": "#B58863",
+    "contrast_note_ko": "2.29:1 between the two squares. Every contrast ratio above was measured against these two colours. Changing the board colours invalidates all contrast_note_ko values."
+  },
+  "eval_bar": {
+    "white": "#EFEFEF",
+    "black": "#2B2B2B",
+    "contrast_note_ko": "12.31:1 between the two shares. The eval bar (score in pawns, full at ±5 pawns) is split into White's and Black's share — White's light, Black's dark, never swapped by the theme (same convention as the piece colours). The bar follows the board orientation: the share of the colour at the bottom of the board grows from the bottom, and flipping the board flips the bar. Black and white, so colour vision does not matter. Which side is mine is written as text by the labels at both ends of the bar, not by colour. In the light theme White's share is 1.1:1 against the background and in the dark theme Black's share is 1.3:1, so the bar border (--evalbar-edge) draws the edge. The labels use the body text colour (--text) on the page background outside the bar."
+  },
+  "outline": {
+    "color": "#000000",
+    "alpha": 0.85,
+    "width_ratio": 1.6,
+    "note_ko": "The shared outline around every meaningful arrow and badge. Real outline width = the item's width × 1.6, drawn first under the main line. A semantic entry's own outline (pin) wins. Several colours drop to 1.0–1.4:1 on dark squares, so without this outline arrows melt into the square — never turn it off."
+  }
+}

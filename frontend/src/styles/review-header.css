@@ -1,0 +1,294 @@
+/* --- Review header · my-mistake finder · graph markers ------------------- */
+
+/*
+  Review header, the title row above the columns: the players ("vs Opponent (1234)") in bold at heading size, then
+  one line "Loss · Blitz · as Black · French Defense · date" in small grey text. Both are running text, so a line
+  wraps only when it does not fit.
+*/
+.review-header {
+  margin: 0 0 var(--sp-4);
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--text-muted);
+}
+
+.review-header-main,
+.review-header-meta {
+  display: block;
+  min-width: 0;
+}
+
+.review-header-main {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: var(--text);
+}
+.review-header-main strong {
+  font-weight: 700;
+}
+
+.review-header-meta {
+  margin-top: var(--sp-1);
+}
+
+.review-header .sep {
+  color: var(--text-faint);
+}
+
+/* Phone: each line clipped to one row, so the header does not push the pinned board down. */
+@media (max-width: 599px) {
+  .review-header {
+    margin-bottom: var(--sp-2);
+  }
+  .review-header-main,
+  .review-header-meta {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .review-header-main {
+    font-size: var(--fs-lg);
+  }
+  .review-header-meta {
+    margin-top: 0;
+  }
+}
+
+/*
+  Eval graph. **One slider** laid over the drawing takes mouse, touch and keyboard.
+  - The plot area is inset 12px on each side (`.eval-graph-plot`), so a dot is always drawn where its move is.
+    12px = radius of the largest dot (22px) + 1px, so the last move's dot lies entirely inside the slider.
+  - Pressing picks the nearest move. Only on press does it snap to judgement markers (a dot is wider than one move):
+    inside a drawn dot → that dot (the top one when overlapping); outside → the nearest dot within 3px of its edge
+    (8px with a finger) (EvalGraph.tsx `markerAt`).
+  - Look: a timeline above the move list. Line + pale area on a single-bordered surface, "I'm better"/"They're
+    better" at the top and bottom. No snapping while dragging, so every move can be reached by dragging.
+  - Horizontal drags follow; vertical scrolling stays with the finger (`touch-action: pan-y`).
+*/
+/* Graph group above the move list: small title row + graph + one line of description. */
+.stage-graph {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.stage-graph-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--sp-2);
+}
+.stage-graph-title {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--text-muted);
+}
+.stage-graph-hint {
+  font-size: var(--fs-sm);
+  color: var(--text-faint);
+}
+.stage-graph .caption-line {
+  margin: 0;
+}
+
+.eval-graph {
+  position: relative;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg-raised);
+}
+/* Top/bottom end labels. They overlap the drawing, but the slider takes the clicks. */
+.eval-graph-axis {
+  position: absolute;
+  left: 4px;
+  z-index: 0;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--text-faint);
+  pointer-events: none;
+}
+.eval-graph-axis.is-up {
+  top: 6px;
+}
+.eval-graph-axis.is-down {
+  bottom: 6px;
+}
+.eval-graph-plot {
+  position: relative;
+}
+.eval-graph-slider {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  touch-action: pan-y;
+  border-radius: var(--radius-row);
+}
+
+.graph-marker {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  /* Judgement glyph: 13px bold mono. EvalGraph sets the text colour to match the circle. */
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.08em;
+  box-shadow: 0 0 0 1.5px var(--bg-raised);
+  pointer-events: none;
+}
+.graph-marker[data-current='true'] {
+  outline: 2px solid var(--text);
+  outline-offset: 1px;
+}
+/* Hover bubble at the pointer; it floats above the graph. */
+.graph-tip {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  z-index: 3;
+  padding: 2px var(--sp-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-row);
+  background: var(--bg-raised);
+  box-shadow: var(--shadow-1);
+  color: var(--text);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/*
+  Eval graph preview board. Floats above the graph box (below when there's no room), in viewport coordinates;
+  EvalGraph measures and picks the place (`placeAboveOrBelow`). Row heights are fixed so the box is the same size for
+  every move (the placement doesn't wobble). No animation.
+*/
+.graph-preview {
+  position: fixed;
+  z-index: 60;
+  display: grid;
+  padding: 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  background: var(--bg-raised);
+  box-shadow: var(--shadow-2);
+  color: var(--text);
+  font-size: var(--fs-sm);
+  pointer-events: none;
+}
+.graph-preview-board {
+  display: block;
+  margin-bottom: 4px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--bg-sunken);
+}
+.graph-preview-line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.graph-preview .san,
+.graph-preview-quiet {
+  color: var(--text-muted);
+}
+
+.graph-key {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid var(--text-muted);
+}
+
+.graph-key-mine {
+  background: var(--text-muted);
+}
+
+/* Judgement badges on opponent moves are hollow (the graph's hollow ring) — panel background, no judgement fill. */
+.badge.badge-theirs {
+  background: var(--bg-raised);
+}
+
+/* The full analysis under the graph title: a slim bar + count/time-left row while it runs, or one sentence and a
+   start button when it is missing and did not start by itself. A thinner bar than elsewhere keeps the line slim. */
+.analysis-line {
+  display: grid;
+  gap: var(--sp-1);
+  min-width: 0;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+.analysis-line .progress {
+  height: 4px;
+}
+.analysis-line .progress-label {
+  margin-top: 0;
+}
+.analysis-line p {
+  margin: 0;
+}
+.analysis-line-note {
+  color: var(--text-faint);
+}
+.analysis-line-idle {
+  justify-items: start;
+  gap: var(--sp-2);
+}
+
+/* Judgement badge + text ("?! Inaccuracy"), for places that spell out the badge's meaning, like the last-move row. */
+.badge-with-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+/* Offer to judge again with the running engine, under the review header: the sentence, then the two buttons (they
+   wrap below it when narrow). An accent edge, not the error colour: nothing went wrong. */
+.rejudge-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-3);
+  margin: 0 0 var(--sp-4);
+  padding: var(--sp-3);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-control);
+  background: var(--bg-raised);
+  font-size: var(--fs-sm);
+  color: var(--text);
+}
+.rejudge-banner p {
+  flex: 1 1 28ch;
+  min-width: 0;
+  margin: 0;
+}
+.rejudge-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.rejudge-error {
+  margin: 0 0 var(--sp-4);
+}
+.rejudge-banner .rejudge-error {
+  flex-basis: 100%;
+  margin: 0;
+}

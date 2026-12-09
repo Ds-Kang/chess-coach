@@ -1,0 +1,124 @@
+/* --- Shell ---------------------------------------------------------------- */
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.app-header {
+  display: flex;
+  align-items: stretch;
+  gap: var(--sp-5);
+  height: var(--header-total);
+  padding: var(--safe-top) calc(var(--gutter) + var(--safe-right)) 0 calc(var(--gutter) + var(--safe-left));
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-raised);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.app-brand {
+  gap: var(--sp-2);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+  align-self: center;
+}
+.app-brand-icon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  display: block;
+}
+
+/* Main navigation, like tabs: the current page's link is bold body text + a 2px underline bar, not an underlined
+   link. */
+.app-nav {
+  display: flex;
+  gap: var(--sp-1);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+.app-nav a {
+  padding: 0 10px;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.app-nav a:hover {
+  color: var(--text);
+}
+.app-nav a[aria-current='page'] {
+  border-bottom-color: var(--text);
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Theme picker (auto → light → dark), at the right end of the header. */
+.theme-toggle {
+  margin-left: auto;
+  align-self: center;
+  white-space: nowrap;
+}
+
+/* Phone: the gaps and padding shrink and the theme button becomes an icon (ThemeToggle). The nav may shrink and scroll
+   sideways inside itself, so the header never makes the page wider than the screen. */
+@media (max-width: 599px) {
+  .app-header {
+    gap: var(--sp-2);
+  }
+  .app-nav {
+    flex: 0 1 auto;
+    min-width: 0;
+    gap: 0;
+    /* The underline bar sits on the header's bottom border, so the scrolling box reaches over that border. */
+    margin-bottom: -1px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+  }
+  .app-nav a {
+    padding: 0 6px;
+    margin-bottom: 0;
+  }
+  .theme-toggle.btn {
+    flex: none;
+    padding: 0 var(--sp-2);
+  }
+  .theme-toggle-compact.btn {
+    width: var(--hit);
+    min-height: var(--hit);
+    padding: 0;
+  }
+}
+
+/* The narrowest phones: the brand keeps only its icon; the name stays for screen readers. */
+@media (max-width: 419px) {
+  .app-brand-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+.app-main {
+  flex: 1 1 auto;
+  padding: var(--sp-4) calc(var(--gutter) + var(--safe-right)) var(--sp-7) calc(var(--gutter) + var(--safe-left));
+}
+
+/* Header links are tall enough to tap too (44px on touch, below). */
+.app-brand,
+.app-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hit);
+}

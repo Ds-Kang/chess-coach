@@ -1,0 +1,252 @@
+/* --- Settings page ---------------------------------------------------------- */
+.settings-page {
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+
+.settings-title {
+  margin: 0;
+}
+
+.settings-section .panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.settings-lead {
+  margin: 0;
+}
+
+.settings-muted {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  margin: 0;
+}
+
+.settings-error {
+  color: var(--sem-bad);
+  font-size: var(--fs-sm);
+}
+
+.settings-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-3);
+}
+
+.settings-input {
+  flex: 1 1 220px;
+  min-width: 0;
+  height: 36px;
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.settings-accounts,
+.settings-providers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-account {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px var(--sp-3);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.settings-account-name {
+  margin-right: auto;
+}
+
+.settings-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.settings-toggle input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--text);
+}
+
+.settings-toggle-label {
+  display: block;
+  font-weight: 600;
+}
+
+.settings-toggle-hint {
+  display: block;
+}
+
+.settings-providers {
+  gap: var(--sp-3);
+}
+
+.settings-provider {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-surface);
+}
+
+/* The provider in use: an accent edge on the left plus the "In use" chip (never colour alone). */
+.settings-provider.is-active {
+  border-color: var(--border-strong);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.settings-provider-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.settings-provider-name {
+  margin: 0 0 2px;
+  font-size: var(--fs-md);
+}
+
+/* Engine: the engine in use, then the path field with its label above. */
+.settings-engine-current {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px var(--sp-3);
+}
+
+.settings-engine-path {
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+.settings-engine-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.settings-field-label {
+  font-weight: 600;
+}
+
+.settings-engine-input {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+}
+
+.chip-on {
+  background: var(--text);
+  color: var(--bg-raised);
+}
+
+/* Appearance: rows of swatch buttons, each with its name under the sample. */
+.swatch-row {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.swatch-row-title {
+  padding: 0;
+  margin-bottom: var(--sp-2);
+  font-weight: 600;
+}
+
+.swatch-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: var(--fs-sm);
+}
+
+.swatch-sample {
+  display: block;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+}
+
+.swatch:hover .swatch-sample {
+  border-color: var(--text-muted);
+}
+
+/* Picked: a 2px ink ring, the name in bold body text and a check mark. */
+.swatch[aria-pressed='true'] {
+  color: var(--text);
+  font-weight: 600;
+}
+.swatch[aria-pressed='true'] .swatch-sample {
+  border-color: var(--text);
+  box-shadow: 0 0 0 1px var(--text);
+}
+.swatch[aria-pressed='true'] .swatch-name::before {
+  content: '✓ ';
+}
+
+.swatch-fill {
+  display: block;
+  width: 44px;
+  height: 44px;
+  border-radius: 1px;
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+
+.swatch-preset {
+  position: relative;
+  display: block;
+  width: 88px;
+  height: 56px;
+  border-radius: 1px;
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+
+.swatch-board {
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  width: 36px;
+  height: 36px;
+}
+
+.swatch-dot {
+  position: absolute;
+  right: 12px;
+  top: 22px;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-pill);
+}

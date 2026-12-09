@@ -1,0 +1,13 @@
+{
+  "version": "19",
+  "tag": "sf_19",
+  "binary": {
+    "url": "https://github.com/official-stockfish/Stockfish/releases/download/sf_19/stockfish-windows-x86-64-universal.zip",
+    "sha256": "3c8bf1f9ea66a09350a40df4f632288285ac206d99f33ab5842c408fc30b48a7"
+  },
+  "source": {
+    "url": "https://github.com/official-stockfish/Stockfish/archive/refs/tags/sf_19.tar.gz",
+    "file": "stockfish-sf_19-source.tar.gz",
+    "sha256": "519b653d0d1ffb96531d982ccbe5c6a19425e8388e0e3c2f70f34b424ab32d76"
+  }
+}

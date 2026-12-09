@@ -1,0 +1,23 @@
+{
+  "n_positions": 15,
+  "budget": "chat",
+  "note": "picks are new positions 3 plies past the source FENs — to avoid cache hits",
+  "results": {
+    "cold_with_engine": {
+      "median_s": 1.7523,
+      "total_s": 26.22
+    },
+    "warm_cache_hit": {
+      "median_s": 0.0036,
+      "total_s": 0.06
+    },
+    "pure_factsheet": {
+      "median_s": 0.0022,
+      "repeat": 30
+    }
+  },
+  "verdict": {
+    "tagger_pct_of_cold": 0.13,
+    "engine_pct_of_cold": 99.87
+  }
+}

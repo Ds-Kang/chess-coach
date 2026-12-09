@@ -1,0 +1,44 @@
+/* --- Accessibility ---------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  /* Turn off the moving shimmer; only the shape (grey box) remains. */
+  .skeleton::after {
+    display: none;
+  }
+  .defer-indicator {
+    animation: none;
+  }
+  /* Progress and eval bars jump straight to the new value. Board.tsx turns off piece animation. */
+  .progress-bar,
+  .evalbar-fill {
+    transition: none;
+  }
+}
+
+/* Fingers: inputs 44px · 16px. iOS zooms the page when an input under 16px gets focus.
+   Keep this after every input definition — of equally specific rules, the later one wins. */
+@media (pointer: coarse) {
+  .list-input,
+  .import-input,
+  .text-field,
+  .text-field.text-field-mono,
+  .settings-input,
+  .settings-engine-input {
+    min-height: 44px;
+    font-size: 16px;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --border: var(--text-muted);
+    --border-strong: var(--text);
+  }
+}
